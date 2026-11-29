@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>LifeWith</title>
+<meta name="robots" content="noindex"><!-- v2.122.2: Web版は知り合い向けのデバッグ版。検索に出さない -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LifeWith">
@@ -1441,6 +1442,15 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
 .pw-price small{display:block;font-size:10px;color:var(--fg3);}
 .pw-trial{text-align:center;font-weight:700;color:var(--accent);margin:8px 0;font-size:13px;}
 .pw-buy:disabled{opacity:.55;}
+/* v2.120.0: 月額・年額を選ぶ。値段をいちばん大きく、無料期間は小さく（審査ガイドライン 3.1.2） */
+.pw-plans{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px;}
+.pw-plan{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:12px;background:transparent;color:var(--fg);font:inherit;text-align:left;cursor:pointer;}
+.pw-plan span{font-size:12px;color:var(--fg2);}
+.pw-plan b{font-size:20px;}
+.pw-plan small{font-size:11px;color:var(--fg3);}
+.pw-plan.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+.pw-trial-note{font-size:11px;color:var(--fg2);text-align:center;margin:4px 0 8px;}
+.pw-billed{font-weight:700;color:var(--fg);}
 .pw-legal{font-size:10px;color:var(--fg3);line-height:1.5;margin-top:8px;}
 .pw-tag{font-size:9px;font-weight:800;letter-spacing:.08em;color:#fff;background:#111;padding:2px 5px;border-radius:4px;vertical-align:middle;}
 #st-plan-row[hidden],.pw-tag[hidden]{display:none!important;}
@@ -1563,9 +1573,9 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
 .ow-hint{font-size:12px;color:var(--fg2);margin:0;}
 .ow-lbl{font-size:13px;font-weight:700;color:var(--fg2);display:flex;flex-direction:column;gap:6px;}
 .ow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.ow-grid.ow-lifts{grid-template-columns:2fr 1fr;}
-.ow-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--fg2);font-weight:700;}
-.ow-grid .ob-input{padding:10px 12px;font-size:16px;min-width:0;}
+.ow-grid.ow-lifts{grid-template-columns:minmax(0,2fr) minmax(0,1fr);}
+.ow-grid label{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--fg2);font-weight:700;}
+.ow-grid .ob-input{padding:10px 12px;font-size:16px;min-width:0;width:100%;box-sizing:border-box;}
 .ob-wiz .ob-chips{justify-content:flex-start;}
 .ob-wiz .ob-chip{padding:10px 14px;font-size:.95rem;}
 .ow-chains .ob-chip{font-size:.85rem;padding:8px 12px;}
@@ -1950,6 +1960,124 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
 .bd-prof{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px;font-size:13px;}
 .bd-prof span{color:var(--fg2);font-size:12px;}
 .bd-change{margin-top:4px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+/* ── 週のリーグ（v2.121.0） ── */
+.lg-sheet{padding-top:16px;}
+.lg-lead{font-size:14px;line-height:1.6;margin:4px 0 12px;}
+.lg-box{background:var(--bg);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:13px;line-height:1.55;}
+.lg-box p{margin:2px 0 8px;}
+.lg-box summary{font-weight:700;cursor:pointer;}
+.lg-box-h{font-weight:700;font-size:12px;color:var(--fg2);margin-bottom:2px;}
+.lg-note{font-size:11.5px;color:var(--fg3);line-height:1.5;margin:4px 0 10px;}
+.lg-how{list-style:none;margin:6px 0 4px;padding:0;}
+.lg-how li{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:5px 0;border-bottom:1px solid var(--border);}
+.lg-how li:last-child{border-bottom:0;}
+.lg-how b{color:#4F46E5;}
+.lg-how small{grid-column:1/-1;color:var(--fg3);font-size:11px;}
+.lg-namepick{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid #4F46E5;border-radius:14px;padding:10px 12px;margin:12px 0 10px;}
+.lg-name-ic{font-size:28px;}
+.lg-name-tx{flex:1;font-weight:800;font-size:16px;}
+.lg-reroll{border:0;background:var(--bg);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.lg-agree{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;margin:0 0 10px;}
+.lg-agree input{margin-top:3px;width:18px;height:18px;flex-shrink:0;}
+.lg-join:disabled{opacity:.45;}
+.lg-tier{display:flex;align-items:center;gap:12px;margin:4px 0 6px;}
+.lg-tier-ic{font-size:38px;}
+.lg-tier b{display:block;font-size:18px;}
+.lg-tier small{color:var(--fg3);font-size:12px;}
+.lg-status{font-size:12px;color:var(--fg3);margin:0 0 6px;min-height:1em;}
+.lg-result{background:#EEF2FF;color:#3730A3;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;margin:0 0 10px;}
+.lg-result.up{background:#FFF7ED;color:#C2410C;}
+.lg-list{list-style:none;margin:0 0 10px;padding:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--border);}
+.lg-m{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);font-size:14px;}
+.lg-m:last-child{border-bottom:0;}
+.lg-m.me{background:#EEF2FF;font-weight:800;}
+.lg-rk{width:22px;text-align:center;font-weight:800;color:var(--fg2);}
+.lg-ic{font-size:20px;}
+.lg-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lg-nm small{font-weight:600;color:var(--fg3);}
+.lg-pt{font-weight:800;color:#4F46E5;font-variant-numeric:tabular-nums;}
+.lg-cut{list-style:none;font-size:11px;font-weight:700;color:#C2410C;background:#FFF7ED;text-align:center;padding:3px 0;}
+.lg-week{display:flex;justify-content:space-between;align-items:flex-end;height:58px;margin-top:6px;}
+.lg-day{display:flex;flex-direction:column;align-items:center;gap:3px;width:12%;}
+.lg-day i{display:block;width:100%;max-width:26px;background:#C7D2FE;border-radius:6px 6px 3px 3px;}
+.lg-day.today i{background:#FB923C;}
+.lg-day small{font-size:10.5px;color:var(--fg3);}
+.lg-actions{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-m.me,:root:not([data-theme="light"]) .lg-result{background:#25235a;color:#e0e3ff;}:root:not([data-theme="light"]) .lg-result.up,:root:not([data-theme="light"]) .lg-cut{background:#3a2616;color:#ffc89a;}}
+:root[data-theme="dark"] .lg-m.me,:root[data-theme="dark"] .lg-result{background:#25235a;color:#e0e3ff;}:root[data-theme="dark"] .lg-result.up,:root[data-theme="dark"] .lg-cut{background:#3a2616;color:#ffc89a;}
+/* ── 週のリーグ: 友達・ホームのカード（v2.123.0） ── */
+.lg-days{font-size:12px;color:var(--fg3);margin:0 0 4px;}
+.lg-sec{border:1px solid var(--border);border-radius:16px;padding:12px;margin:0 0 12px;background:var(--surface);}
+.lg-sec-h{font-weight:800;font-size:15px;margin:0 0 8px;}
+.lg-sec-h small{font-weight:600;font-size:12px;color:var(--fg3);margin-left:4px;}
+.lg-sec .lg-list{border-color:var(--border);}
+.lg-f{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);font-size:14px;}
+.lg-f:last-child{border-bottom:0;}
+.lg-f.me{background:#FFF7ED;font-weight:800;}
+.lg-code{display:flex;align-items:center;gap:8px;margin:8px 0 4px;}
+.lg-code span{font-size:12px;color:var(--fg3);}
+.lg-code b{flex:1;font-size:22px;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:#4F46E5;}
+.lg-code .aic-ok{width:auto;margin:0;padding:0 16px;min-height:40px;}
+.lg-fjoin{display:flex;gap:8px;margin-top:10px;}
+.lg-fjoin input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--border);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;letter-spacing:.08em;text-transform:uppercase;background:var(--bg);color:var(--fg);}
+.lg-fjoin .aic-no{width:auto;margin:0;padding:0 18px;min-height:44px;}
+.lg-link{display:block;border:0;background:none;color:var(--fg3);font:inherit;font-size:12px;text-decoration:underline;padding:6px 0 0;margin:4px auto 0;cursor:pointer;}
+.lg-vs{font-size:12.5px;color:var(--fg2);margin:2px 0 4px;}
+.lg-pub small{color:var(--fg3);font-size:11.5px;}
+.lg-card{border:1.5px solid #FB923C;background:linear-gradient(160deg,#FFF7ED,var(--surface) 65%);padding:14px;}
+.lgc-head{display:flex;gap:12px;align-items:center;}
+.lgc-ic{font-size:30px;line-height:1;}
+.lgc-head b,.lgc-main b{display:block;font-size:15.5px;}
+.lgc-head small,.lgc-main small{display:block;font-size:12px;color:var(--fg2);margin-top:2px;line-height:1.45;}
+.lgc-btns{display:flex;gap:8px;align-items:center;margin-top:12px;}
+.lgc-btns .aic-ok{flex:1;margin:0;}
+.lgc-later{border:0;background:none;color:var(--fg3);font:inherit;font-size:13px;padding:8px 10px;cursor:pointer;}
+.lgc-tap{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;}
+.lgc-main{flex:1;min-width:0;}
+.lgc-pt{text-align:right;}
+.lgc-pt b{display:block;font-size:24px;color:#C2410C;font-variant-numeric:tabular-nums;line-height:1.1;}
+.lgc-pt small{font-size:10.5px;color:var(--fg3);}
+.lgc-vs{margin-top:8px;font-size:12px;font-weight:700;color:var(--fg2);}
+.lgc-vs.up{color:#15803D;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-card{background:linear-gradient(160deg,#3a2616,var(--surface) 65%);}:root:not([data-theme="light"]) .lg-f.me{background:#3a2616;color:#ffc89a;}:root:not([data-theme="light"]) .lgc-vs.up{color:#86efac;}}
+:root[data-theme="dark"] .lg-card{background:linear-gradient(160deg,#3a2616,var(--surface) 65%);}:root[data-theme="dark"] .lg-f.me{background:#3a2616;color:#ffc89a;}:root[data-theme="dark"] .lgc-vs.up{color:#86efac;}
+.pw-save{font-style:normal;font-size:11px;font-weight:800;color:#C2410C;background:#FFF7ED;border-radius:6px;padding:1px 6px;margin-left:4px;} /* v2.121.2 */
+/* ── お試し中のカード・ふり返り・課金画面の流れ（v2.122.0） ── */
+.trial-card{border:1.5px solid #4F46E5;background:linear-gradient(160deg,#EEF2FF,var(--surface) 60%);padding:14px 14px 12px;}
+.tr-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+.tr-badge{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:#4F46E5;border-radius:6px;padding:2px 7px;align-self:center;}
+.tr-head b{font-size:17px;}
+.tr-head small{color:var(--fg3);font-size:12px;}
+.tr-fold{margin-left:auto;border:0;background:none;color:var(--fg3);font:inherit;font-size:12px;cursor:pointer;}
+.tr-sub{font-size:12.5px;font-weight:700;color:var(--fg2);margin:10px 0 6px;}
+.tr-sub b{color:#4F46E5;}
+.tr-items{display:flex;flex-direction:column;gap:6px;}
+.tr-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:8px 10px;font:inherit;color:var(--fg);cursor:pointer;}
+.tr-item.done{opacity:.6;}
+.tr-ic{width:28px;height:28px;border-radius:8px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.tr-item.done .tr-ic{background:#DCFCE7;color:#15803D;font-weight:800;}
+.tr-txt{display:flex;flex-direction:column;min-width:0;}
+.tr-txt b{font-size:13.5px;}
+.tr-txt small{font-size:11px;color:var(--fg3);}
+.tr-stats{font-size:12.5px;margin:10px 0 4px;}
+.tr-stats b{color:#4F46E5;}
+.tr-note{font-size:11.5px;color:var(--fg3);line-height:1.5;margin:4px 0 0;}
+.tr-sheet h3{margin:0 0 4px;font-size:19px;}
+.tr-lead{font-size:14px;margin:0 0 12px;}
+.tr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px;}
+.tr-grid div{background:var(--bg);border-radius:12px;padding:10px 4px;text-align:center;}
+.tr-grid b{display:block;font-size:20px;color:#4F46E5;}
+.tr-grid small{font-size:10.5px;color:var(--fg3);}
+.tr-list{list-style:none;margin:0 0 10px;padding:0;font-size:13px;line-height:1.8;}
+.tr-list li{color:var(--fg3);}
+.tr-list li.done{color:var(--fg);font-weight:700;}
+.tr-sheet .tr-note{margin:0 0 12px;font-size:12.5px;color:var(--fg2);}
+.pw-steps-h{font-size:11.5px;font-weight:700;color:var(--fg2);margin:10px 0 4px;}
+.pw-steps{list-style:none;margin:0 0 10px;padding:0 0 0 14px;border-left:2px solid #C7D2FE;}
+.pw-steps li{position:relative;display:flex;flex-direction:column;padding:0 0 8px 6px;font-size:12px;}
+.pw-steps li::before{content:'';position:absolute;left:-21px;top:3px;width:10px;height:10px;border-radius:50%;background:#4F46E5;}
+.pw-steps li b{font-size:12px;}
+.pw-steps li span{color:var(--fg3);font-size:11.5px;}
 </style>
 </head>
 <body>
@@ -1983,12 +2111,12 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
 
 <div id="onboarding" hidden>
   <div class="ob-inner">
-    <div class="ob-logo">🗓</div>
+    <div class="ob-logo"><img src="assets/icon/apple-touch-icon.png" alt="" width="76" height="76" style="display:block;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.18);"></div>
     <h1 class="ob-title">LifeWith</h1>
-    <p class="ob-sub">あなただけの生活管理アプリ</p>
+    <p class="ob-sub">AIトレーナーと続ける筋トレ・食事記録</p>
     <div class="ob-form" id="ob-step1">
       <label class="ob-label">名前を入力してください</label>
-      <input id="ob-name" class="ob-input" type="text" placeholder="例: 渡辺" maxlength="20" autocomplete="off">
+      <input id="ob-name" class="ob-input" type="text" placeholder="例: 渡辺" maxlength="20" autocomplete="off" enterkeyhint="next">
       <button id="ob-next" class="ob-btn">次へ →</button>
     </div>
     <div class="ob-wiz" id="ob-wiz" hidden></div>
@@ -2008,6 +2136,8 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
 
   <section id="tab-cal" class="tab on">
     <div id="home-hero" class="home-hero" hidden></div>
+    <div id="trial-card" class="card trial-card" hidden></div>
+    <div id="league-card" class="card lg-card" hidden></div><!-- v2.123.0 週のリーグ（友達と勝負） -->
     <div id="tut-card" class="card tut-card" hidden></div>
     <div id="mm-home-card" class="card mm-home-card" hidden></div>
     <div id="ai-brief-card" class="ai-brief-card" hidden></div>
@@ -2095,6 +2225,7 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
       <button type="button" class="me-row" data-me="profile"><span class="me-ic">🧍</span><span class="me-lbl">体のプロフィール</span><span class="me-val" id="me-body-val"></span><span class="me-go">›</span></button>
       <button type="button" class="me-row" data-me="gym"><span class="me-ic">🏢</span><span class="me-lbl">ジムと器具</span><span class="me-val" id="me-gym-val"></span><span class="me-go">›</span></button>
       <button type="button" class="me-row" data-me="tasks"><span class="me-ic">✅</span><span class="me-lbl">タスク</span><span class="me-go">›</span></button>
+      <button type="button" class="me-row" data-me="league" hidden><span class="me-ic">🏆</span><span class="me-lbl">週のリーグ</span><span class="me-val" id="me-league-val"></span><span class="me-go">›</span></button>
       <button type="button" class="me-row" data-me="vlists"><span class="me-ic">📺</span><span class="me-lbl">マイ動画リスト</span><span class="me-go">›</span></button>
       <button type="button" class="me-row" data-me="settings"><span class="me-ic">⚙️</span><span class="me-lbl">設定</span><span class="me-go">›</span></button>
     </div>
@@ -2456,6 +2587,23 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
             <button class="st-opt" data-hp-goal="cut">減量</button>
             <button class="st-opt" data-hp-goal="maintain">維持</button>
             <button class="st-opt" data-hp-goal="recomp">体脂肪減</button>
+          </div>
+        </div>
+        <div class="st-row" style="align-items:flex-start;gap:10px;margin-top:4px;">
+          <span class="st-ic" style="background:#f97316;flex-shrink:0;">🍽️</span>
+          <div style="flex:1;min-width:0;">
+            <div class="st-label" style="margin-bottom:6px;">1日の目標</div>
+            <div class="hp-grid hp-grid2">
+              <div class="hp-field">
+                <label class="hp-label">カロリー</label>
+                <div class="hp-input-wrap"><input type="number" id="hp-tgKcal" class="hp-input" inputmode="numeric" min="800" max="6000" placeholder="自動"><span class="hp-unit">kcal</span></div>
+              </div>
+              <div class="hp-field">
+                <label class="hp-label">たんぱく質</label>
+                <div class="hp-input-wrap"><input type="number" id="hp-tgProtein" class="hp-input" inputmode="numeric" min="20" max="400" placeholder="自動"><span class="hp-unit">g</span></div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--fg3);margin-top:4px;" id="hp-tg-auto">空欄なら、体のこと・目標から自動で決めます</div>
           </div>
         </div>
         <div class="st-row st-row-toggle" style="margin-top:4px;">
@@ -3452,7 +3600,7 @@ body.no-profiles #prof-btn,body.no-profiles #dr-acct,body.no-profiles #st-sec-se
 <script>
 // ── 自動更新: 配信中の最新版とBUILD_IDを比べ、古ければ1回だけ再読み込み ──
 (function(){
-  const BUILD_ID='ac7a0bb6c1'; // tools/build.mjs が内容ハッシュに置換する
+  const BUILD_ID='63e5fd611a'; // tools/build.mjs が内容ハッシュに置換する
   window._LH_BUILD=BUILD_ID;
   const el=document.getElementById('lh-build');
   if(el)el.textContent=BUILD_ID.startsWith('__')?'dev':BUILD_ID;
@@ -3964,6 +4112,7 @@ function renderMeTab(){
   const pv=document.getElementById('me-plan-val');if(pv)pv.textContent=(typeof lhPlanEnforced==='function'&&!lhPlanEnforced())?'プレミアム（Web版）':(typeof lhIsPro==='function'&&lhIsPro()?'プレミアム':'無料');
   const tk=document.querySelector('.me-row[data-me="tasks"]');if(tk)tk.hidden=db.settings.features?.tasks===false;
   const bv=document.getElementById('me-body-val');if(bv){const h=db.settings.healthProfile||{};bv.textContent=[h.height?h.height+'cm':'',h.weight?h.weight+'kg':''].filter(Boolean).join('・');}
+  if(typeof renderLeagueRow==='function')renderLeagueRow(); // v2.121.0
   const gv=document.getElementById('me-gym-val');if(gv&&typeof lhGymLabel==='function')gv.textContent=lhGymLabel();
 }
 document.querySelectorAll('.me-row').forEach(b=>b.onclick=()=>{
@@ -3971,6 +4120,7 @@ document.querySelectorAll('.me-row').forEach(b=>b.onclick=()=>{
   if(k==='plan'){if(typeof lhShowPaywall==='function')lhShowPaywall({feature:'none'});}
   else if(k==='onb'){if(typeof onbReopen==='function')onbReopen();}
   else if(k==='tasks')switchToTab('tasks');
+  else if(k==='league'){if(typeof openLeague==='function')openLeague();} // v2.121.0
   else if(k==='vlists'){if(typeof openVideoLists==='function')openVideoLists();}
   else if(k==='profile'){if(typeof openBodyProfile==='function')openBodyProfile();} // v2.111.0
   else if(k==='settings')document.getElementById('hdr-settings').click();
@@ -5262,6 +5412,8 @@ async function endTraining(){
   }
   if(msgEl)msgEl.textContent=endMsg;
   document.getElementById('bd-te')?.remove();if(typeof lhBuddyTrainEnd==='function')lhBuddyTrainEnd(); // v2.119.0 相棒
+  if(typeof window.lhMaybeAskReview==='function')window.lhMaybeAskReview(); // v2.122.1 レビューのお願い（アプリ版だけ）
+  if(typeof lhLeagueNudge==='function')lhLeagueNudge(); // v2.123.0 週のリーグ: 今日のポイント
 }
 function closeTrainingEnd(){
   document.getElementById('mo-training-end').hidden=true;
@@ -5513,6 +5665,24 @@ document.querySelectorAll('.st-opt[data-hl]').forEach(btn=>{
     save(db);
   });
 });
+// v2.121.1: 1日の目標を自分で決める（空欄・範囲外は自動）
+const HP_TG_RANGE={tgKcal:[800,6000],tgProtein:[20,400]};
+function hpTgAutoText(){
+  const h=db.settings.healthProfile||{};
+  const a=typeof onbNutrition==='function'?onbNutrition(Object.assign({},h,{goal:h.goal||(typeof onbGoalOf==='function'?onbGoalOf(h.purposes):'maintain')})):null;
+  return a?`空欄なら自動（いまの自動の値: ${a.kcal.toLocaleString()}kcal・たんぱく質${a.protein}g）`:'空欄なら、身長・体重・年齢から自動で決めます（未入力のときは2つとも入れてください）';
+}
+Object.keys(HP_TG_RANGE).forEach(k=>{
+  const el=document.getElementById('hp-'+k);if(!el)return;
+  el.addEventListener('change',function(){
+    if(!db.settings.healthProfile)db.settings.healthProfile={};
+    const v=Math.round(parseFloat(this.value)),[lo,hi]=HP_TG_RANGE[k];
+    if(isNaN(v)||v<lo||v>hi){db.settings.healthProfile[k]=null;if(this.value!=='')showToast(`${lo}〜${hi}の数字で入れてください（空欄なら自動）`);this.value='';}
+    else db.settings.healthProfile[k]=v;
+    save(db);
+    if(typeof renderHomeHero==='function')try{renderHomeHero();}catch(e){}
+  });
+});
 document.querySelectorAll('.st-opt[data-hp-goal]').forEach(btn=>{
   btn.onclick=()=>{
     if(!db.settings.healthProfile)db.settings.healthProfile={};
@@ -5540,6 +5710,8 @@ function openBodyProfile(){
   const hp=db.settings.healthProfile||{};
   ['height','weight','age'].forEach(k=>{const el=document.getElementById('hp-'+k);if(el)el.value=hp[k]||'';});
   ['allergies','dislikes'].forEach(k=>{const el=document.getElementById('hp-'+k);if(el)el.value=hp[k]||'';});
+  ['tgKcal','tgProtein'].forEach(k=>{const el=document.getElementById('hp-'+k);if(el)el.value=hp[k]||'';}); // v2.121.1
+  const ta=document.getElementById('hp-tg-auto');if(ta)ta.textContent=hpTgAutoText();
   document.querySelectorAll('.st-opt[data-hp-goal]').forEach(b=>b.classList.toggle('on',b.dataset.hpGoal===hp.goal));
   document.querySelectorAll('.st-opt[data-hp-gym]').forEach(b=>b.classList.toggle('on',b.dataset.hpGym===String(hp.gymFreq||'')));
   const gv=document.getElementById('body-gym-val');if(gv&&typeof lhGymLabel==='function')gv.textContent=lhGymLabel();
@@ -6019,7 +6191,7 @@ function legalUrl(name){const base=(typeof lhIsStaging==='function'&&lhIsStaging
 // ── 無料／プレミアム（v2.103.0） ──
 // プレミアムは Apple のアプリ内課金（アプリ版・Mac作業）で入れる。それまでは全員が無料版
 var LH_DEV_KEY='lh_dev',LH_QUOTA_KEY='lh_quota';
-var LH_PRICE={month:'1,200円',year:'9,800円',yearPerMonth:'約817円'};
+var LH_PRICE={month:'980円',year:'9,800円',yearPerMonth:'約817円',yearSave:'2か月分おトク'}; // v2.121.2: 月額980円・年額9,800円（月額の10か月分）
 var LH_FREE_LIMITS={chat:10,photo:2,recipe:1,feedback:3};
 var LH_FEATURE_NAMES={chat:'AIチャット',think:'💭じっくり考えるモード',photo:'食事写真の分析',recipe:'食材からメニュー',feedback:'タスクのふり返り',plan:'AIの週間トレーニングメニュー',goal:'目標のAI判定',progress:'進捗のAI評価',recovery:'筋肉の回復のAI判定',shopping:'買い物リスト（AI）',fridgephoto:'写真で冷蔵庫に登録',album:'食事の写真アルバム',suggest:'AIからの提案',report:'週のAIレポート',brief:'今日のひとこと',mission:'今日のミッション',advice:'健康アドバイス'};
 // 自分で押して使う機能だけ、回数切れで案内画面を出す（ひとことなど自動のものは出さない）
@@ -6065,7 +6237,9 @@ function lhShowPaywall(opt){
   const name=LH_FEATURE_NAMES[opt.feature]||'';
   const lead=opt.kind==='quota'&&name?`今日の無料の「${name}」（${LH_FREE_LIMITS[opt.feature]||''}回）を使い切りました。明日また使えます。`
     :name&&opt.feature!=='none'?`「${name}」はプレミアムで使えます。`:'AIがあなたの記録をもっと深く読み解きます。';
-  const native=lhCanPurchase();
+  const native=lhCanPurchase(),pro=lhIsPro();
+  // v2.120.0: 値段はストアの表示（Apple が地域・税込みで決めた文字）を優先
+  const prices=(window.LH_NATIVE&&window.LH_NATIVE.prices)||{},pm=prices.month||LH_PRICE.month,py=prices.year||LH_PRICE.year;
   const ov=document.createElement('div');ov.className='aic-ov pw-ov';ov.id='pw-ov';
   ov.innerHTML=`<div class="aic-sheet pw-sheet" role="dialog" aria-modal="true" aria-labelledby="pw-title">
     <div class="pw-badge">PREMIUM</div>
@@ -6088,17 +6262,29 @@ function lhShowPaywall(opt){
       <div class="pw-s-card"><div class="pw-s-h">💪 筋肉のAI判定</div><span><i class="pw-dot" style="background:#4F46E5"></i>胸：回復中（2日前に12セット・睡眠5時間）</span><span><i class="pw-dot" style="background:#F59E0B"></i>背中・もも裏：やりごろ</span></div>
       <div class="pw-s-card"><div class="pw-s-h">📊 週のレポート</div><b>4日トレーニングできた、いい週だ</b><span>体調との関係：前の夜の睡眠が長い日ほど、トレーニング量が多い（強め・16日分）</span><span>来週：睡眠を7時間に・脚の日を1回入れる</span></div>
     </details>
-    <div class="pw-price"><div><b>${LH_PRICE.month}</b> / 月</div><div><b>${LH_PRICE.year}</b> / 年<small>（1か月あたり${LH_PRICE.yearPerMonth}）</small></div></div>
-    <div class="pw-trial">最初の1か月は無料</div>
-    <button class="aic-ok pw-buy" type="button" ${native?'':'disabled'}>${native?'1か月無料で始める':'iPhoneアプリ版で近日開始'}</button>
-    ${native?'<button class="aic-no pw-restore" type="button">購入を復元</button>':''}
+    ${pro&&native?`<div class="pw-trial">プレミアムを利用中です</div>
+    <button class="aic-ok pw-manage" type="button">サブスクリプションを管理</button>`:`<div class="pw-plans" role="radiogroup" aria-label="プランを選ぶ">
+      <button type="button" class="pw-plan on" data-plan="year" role="radio" aria-checked="true"><span>年額プラン（1年ごとに自動更新）${LH_PRICE.yearSave?` <i class="pw-save">${esc(LH_PRICE.yearSave)}</i>`:''}</span><b>${esc(py)} / 年</b>${LH_PRICE.yearPerMonth&&!prices.year?`<small>1か月あたり${LH_PRICE.yearPerMonth}</small>`:''}</button>
+      <button type="button" class="pw-plan" data-plan="month" role="radio" aria-checked="false"><span>月額プラン（1か月ごとに自動更新）</span><b>${esc(pm)} / 月</b></button>
+    </div>
+    <div class="pw-trial-note">はじめての方は最初の1か月無料。その後 <span class="pw-billed">${esc(py)} / 年</span> で自動更新</div>
+    <p class="pw-steps-h">はじめての方のお試しの流れ</p><ol class="pw-steps" aria-label="はじめての方のお試しの流れ"><li><b>今日</b><span>プレミアムの機能がすべて無料で使えます</span></li><li><b>終わる2日前</b><span>アプリでお知らせします（通知を許可していれば通知も）</span></li><li><b>1か月後</b><span>選んだプランの料金がかかります。それまでに解約すれば0円</span></li></ol>
+    <button class="aic-ok pw-buy" type="button" ${native?'':'disabled'}>${native?'無料で試してから購読する':'iPhoneアプリ版で近日開始'}</button>
+    ${native?'<button class="aic-no pw-restore" type="button">購入を復元</button>':''}`}
     <button class="aic-no pw-close" type="button">閉じる</button>
-    <p class="pw-legal">無料期間が終わると自動で更新され、料金がかかります。無料期間の終わる24時間前までに解約すれば料金はかかりません。確認・解約は iPhone の「設定」→ 自分の名前 →「サブスクリプション」から。記録の機能は無料のまま使えます。<a href="${legalUrl('terms')}" target="_blank" rel="noopener">利用規約</a>・<a href="${legalUrl('tokushoho')}" target="_blank" rel="noopener">特定商取引法に基づく表記</a>・<a href="${legalUrl('privacy')}" target="_blank" rel="noopener">プライバシーポリシー</a></p>
+    <p class="pw-legal">無料期間が終わると自動で更新され、選んだプランの料金がApple IDに請求されます。期間の終わる24時間前までに解約しない限り、同じ料金で自動更新されます。無料期間中に解約すれば料金はかかりません。確認・解約は iPhone の「設定」→ 自分の名前 →「サブスクリプション」から。記録の機能は無料のまま使えます。<a href="${legalUrl('terms')}" target="_blank" rel="noopener">利用規約</a>・<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">利用規約（Apple 標準EULA）</a>・<a href="${legalUrl('tokushoho')}" target="_blank" rel="noopener">特定商取引法に基づく表記</a>・<a href="${legalUrl('privacy')}" target="_blank" rel="noopener">プライバシーポリシー</a></p>
   </div>`;
   const close=()=>ov.remove();
   ov.querySelector('.pw-close').onclick=close;
   ov.addEventListener('click',e=>{if(e.target===ov)close();});
-  const buy=ov.querySelector('.pw-buy');if(buy&&native)buy.onclick=async()=>{try{await window.LH_NATIVE.purchase();}catch(e){}if(lhIsPro())close();renderPlanRow();};
+  let plan='year'; // v2.121.2: 年額を最初から選ぶ
+  ov.querySelectorAll('.pw-plan').forEach(b=>b.onclick=()=>{
+    plan=b.dataset.plan;
+    ov.querySelectorAll('.pw-plan').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false');});
+    const bl=ov.querySelector('.pw-billed');if(bl)bl.textContent=plan==='year'?py+' / 年':pm+' / 月';
+  });
+  const mg=ov.querySelector('.pw-manage');if(mg)mg.onclick=()=>{try{window.LH_NATIVE.manage();}catch(e){}};
+  const buy=ov.querySelector('.pw-buy');if(buy&&native)buy.onclick=async()=>{buy.disabled=true;try{await window.LH_NATIVE.purchase(plan);}catch(e){}buy.disabled=false;if(lhIsPro())close();renderPlanRow();};
   const rs=ov.querySelector('.pw-restore');if(rs)rs.onclick=async()=>{try{await window.LH_NATIVE.restore();}catch(e){}if(lhIsPro())close();renderPlanRow();};
   document.body.appendChild(ov);
 }
@@ -6147,6 +6333,7 @@ renderAiConsentRow();
 document.getElementById('st-plan-row')?.addEventListener('click',()=>lhShowPaywall({feature:'none'}));
 renderPlanRow();
 const CHANGELOG=[
+  {v:'v2.120.0',d:'iPhoneアプリ版の準備: プレミアムは月額・年額を選べるように（アプリ内の購入・購入の復元・サブスクリプションの管理）。アプリ版は通知・記録したときの振動・記録の控えの自動保存に対応'},
   {v:'v2.119.1',d:'なかよし度: 記録した日 +2・7日続くごとに +10（30日ごとにさらに +30）・体のプロフィール（基礎情報）を入れると +2／項目、更新した日 +2'},
   {v:'v2.119.0',d:'相棒がホームの一番上に（毎朝、睡眠や記録で表情と一言が変わる）。食事・睡眠・体重・トレーニングの記録に相棒が反応。記録で上がる「なかよし度」（今までの記録の分も入る・下がらない）。相棒を押すと、なかよし度とプロフィール'},
   {v:'v2.118.0',d:'AIが日付を1日まちがえる不具合を直した（「11/25の昼食」も正しく）。睡眠にも点数。食事の点数の履歴（グラフの画面）と睡眠の履歴。AIトレーナーに筋トレ・栄養・睡眠の知識と受け答えの型を追加'},
@@ -8301,7 +8488,7 @@ document.getElementById('ml-next').onclick=()=>{const d=new Date(st.mlDate);d.se
       onbStart(finishOnboarding); // v2.106.0: 最初の質問（8画面）
     }
     nextBtn.addEventListener('click',goToStep2);
-    inp.addEventListener('keydown',e=>{if(e.key==='Enter')goToStep2();});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)goToStep2();}); // v2.120.3: 日本語の変換を確定するEnterでは進まない
     function finishOnboarding(selected){
       selected=selected||[];
       db.settings.highlightTab='wo';
@@ -11379,7 +11566,11 @@ function lhAskRan(text){
 function _pmTarget(){
   const h=db.settings.healthProfile||{};
   if(typeof onbNutrition!=='function')return null;
-  return onbNutrition(Object.assign({},h,{goal:h.goal||(typeof onbGoalOf==='function'?onbGoalOf(h.purposes):'maintain')}));
+  const a=onbNutrition(Object.assign({},h,{goal:h.goal||(typeof onbGoalOf==='function'?onbGoalOf(h.purposes):'maintain')}));
+  // v2.121.1: 自分で決めた目標があれば優先（片方だけでもよい）
+  const k=+h.tgKcal>0?+h.tgKcal:null,p=+h.tgProtein>0?+h.tgProtein:null;
+  if(!a&&!(k&&p))return null; // 自動の値がないとき（身長・体重・年齢が未入力）は、両方そろったときだけ使う
+  return Object.assign({minor:false},a||{},k?{kcal:k,custom:true}:{},p?{protein:p,custom:true}:{});
 }
 // AIにJSONで答えてもらう。{data} か {err, kind}
 async function lhAiJson(feature,sys,prompt,maxTok,silent){
@@ -12003,7 +12194,7 @@ function renderSleepPromise(){
   }
   el.querySelector('#sp-save').onclick=()=>{
     const bed=document.getElementById('sp-bed').value,wake=document.getElementById('sp-wake').value;if(!bed)return;
-    db.settings.sleepPromise={bed,wake};save(db);renderSleepPromise();lhApplyNotify();showToast('約束しました');
+    db.settings.sleepPromise={bed,wake};save(db);renderSleepPromise();lhApplyNotify(true);showToast('約束しました');
   };
 }
 
@@ -12055,15 +12246,15 @@ function lhNotifyList(){
   if(n.meal&&n.mealTime)L.push({id:'meal',time:n.mealTime,title:'食事の記録',body:'今日の食事を記録しておきましょう'});
   return L;
 }
-function lhApplyNotify(){
-  try{if(window.LH_NATIVE&&typeof window.LH_NATIVE.scheduleNotifications==='function')window.LH_NATIVE.scheduleNotifications(lhNotifyList());}catch(e){}
+function lhApplyNotify(ask){
+  try{if(window.LH_NATIVE&&typeof window.LH_NATIVE.scheduleNotifications==='function')window.LH_NATIVE.scheduleNotifications(lhNotifyList(),!!ask);}catch(e){}
 }
 function renderNotifySettings(){
   const el=document.getElementById('st-notify');if(!el)return;
   const n=lhNotifySettings(),p=lhSleepPromise(),native=!!(window.LH_NATIVE&&window.LH_NATIVE.scheduleNotifications);
   const row=(k,ic,lbl,sub,time)=>`<div class="st-row st-row-toggle"><span class="st-ic" style="background:#6366f1;">${ic}</span><div style="flex:1;min-width:0;"><div class="st-label">${lbl}</div><div style="font-size:11px;color:var(--fg3);">${sub}</div></div>${time?`<input type="time" class="nt-time" data-t="${time}" value="${esc(n[time])}">`:''}<label class="toggle"><input type="checkbox" data-nt="${k}" ${n[k]?'checked':''}><span class="toggle-slider"></span></label></div>`;
   el.innerHTML=row('bed','🌙','寝る前',p?`約束（${esc(p.bed)}）の30分前`:'睡眠の画面で「ねむりの約束」を決めると届きます')+row('gym','🏋️','ジムの時間','今日のメニューのお知らせ','gymTime')+row('meal','🍽','食事の記録忘れ','記録がない日の夜に','mealTime')+`<div class="st-about-note">${native?'通知は端末に設定しました。':'通知はiPhoneアプリ版で届きます（Web版では設定だけ保存します）。'}</div>`;
-  const saveN=()=>{const v=lhNotifySettings();el.querySelectorAll('[data-nt]').forEach(c=>{v[c.dataset.nt]=c.checked;});el.querySelectorAll('.nt-time').forEach(i=>{if(i.value)v[i.dataset.t]=i.value;});db.settings.notify=v;save(db);lhApplyNotify();};
+  const saveN=()=>{const v=lhNotifySettings();el.querySelectorAll('[data-nt]').forEach(c=>{v[c.dataset.nt]=c.checked;});el.querySelectorAll('.nt-time').forEach(i=>{if(i.value)v[i.dataset.t]=i.value;});db.settings.notify=v;save(db);lhApplyNotify(true);};
   el.querySelectorAll('[data-nt],.nt-time').forEach(i=>i.onchange=saveN);
 }
 
@@ -12536,6 +12727,518 @@ function lhOpenBuddy(){
   mo.querySelector('#bd-change').onclick=()=>{close();document.getElementById('hdr-settings')?.click();setTimeout(()=>document.getElementById('char-grid')?.scrollIntoView({block:'center'}),300);};
 }
 if(typeof renderHomeHero==='function')renderHomeHero();
+// ── iPhoneアプリ版（Capacitor）とつなぐ LH_NATIVE（v2.120.0） ──
+// Web版では何もしない。アプリ版でだけ、課金・通知・触覚・記録の控えを使う
+// 必要なプラグイン: @revenuecat/purchases-capacitor @capacitor/local-notifications @capacitor/haptics @capacitor/filesystem
+// RevenueCat の公開キー（appl_ で始まる。公開してよい種類のキー）。空のあいだは購入ボタンを出さない
+var LH_RC_IOS_KEY='appl_XQoKZhsQKvApROihueExSRlBJSu';
+var LH_RC_ENTITLEMENT='premium';
+(function(){
+  const C=window.Capacitor;
+  if(!(C&&typeof C.isNativePlatform==='function'&&C.isNativePlatform()))return;
+  const P=C.Plugins||{};
+  const N=window.LH_NATIVE=window.LH_NATIVE||{};
+  N.pro=false;N.proToken=null;N.prices=null;N.managementURL=null;
+
+  // ── 課金（RevenueCat） ──
+  const RC=P.Purchases;
+  function applyInfo(info){
+    const ci=info&&(info.customerInfo||info);
+    const ent=ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[LH_RC_ENTITLEMENT];
+    N.pro=!!ent;
+    N.proToken=N.pro?lhDeviceId():null; // Worker は この ID で RevenueCat に問い合わせる
+    N.managementURL=(ci&&ci.managementURL)||null;
+    // v2.122.0: お試し中か（RevenueCat の periodType が TRIAL）・いつ終わるか・自動更新するか
+    N.trial=ent&&String(ent.periodType||'').toUpperCase()==='TRIAL'?{ends:ent.expirationDate||null,willRenew:ent.willRenew!==false,plan:/year/i.test(ent.productIdentifier||'')?'year':'month'}:null;
+    try{if(typeof renderPlanRow==='function')renderPlanRow();if(typeof renderMeTab==='function')renderMeTab();}catch(e){}
+    try{document.dispatchEvent(new Event('lh-plan-change'));}catch(e){}
+  }
+  async function offering(){
+    const o=await RC.getOfferings();
+    const cur=o&&(o.current||(o.all&&Object.values(o.all)[0]));
+    if(!cur)throw new Error('no_offering');
+    const pk=cur.availablePackages||[];
+    return {month:cur.monthly||pk.find(p=>p.packageType==='MONTHLY'),year:cur.annual||pk.find(p=>p.packageType==='ANNUAL')};
+  }
+  if(RC&&LH_RC_IOS_KEY){
+    (async()=>{
+      try{
+        await RC.configure({apiKey:LH_RC_IOS_KEY,appUserID:lhDeviceId()});
+        applyInfo(await RC.getCustomerInfo());
+        try{RC.addCustomerInfoUpdateListener(applyInfo);}catch(e){}
+        const of=await offering();
+        N.prices={month:of.month&&of.month.product&&of.month.product.priceString,year:of.year&&of.year.product&&of.year.product.priceString};
+      }catch(e){}
+    })();
+    // plan: 'month' | 'year'。キャンセルは失敗として扱わない
+    N.purchase=async function(plan){
+      const of=await offering();
+      const pkg=plan==='year'?of.year:of.month;
+      if(!pkg)throw new Error('no_package');
+      try{applyInfo(await RC.purchasePackage({aPackage:pkg}));}
+      catch(e){if(e&&(e.userCancelled||String(e.code)==='1'))return false;showToast('購入できませんでした。時間をおいてもう一度お試しください');throw e;}
+      if(N.pro)showToast('プレミアムが使えるようになりました');
+      return N.pro;
+    };
+    N.restore=async function(){
+      try{applyInfo(await RC.restorePurchases());}catch(e){showToast('復元できませんでした');return false;}
+      showToast(N.pro?'購入を復元しました':'復元できる購入が見つかりませんでした');
+      return N.pro;
+    };
+    N.manage=function(){const u=N.managementURL||'https://apps.apple.com/account/subscriptions';window.open(u,'_blank');};
+  }
+
+  // ── ローカル通知（寝る前・ジム・食事。毎日決まった時刻） ──
+  const LN=P.LocalNotifications;
+  const NT_IDS={bed:101,gym:102,meal:103};
+  if(LN){
+    // ask=true のときだけ許可を聞く（起動時は聞かない。設定を変えた・約束を決めた ときに聞く）
+    N.scheduleNotifications=async function(list,ask){
+      try{
+        const pend=await LN.getPending();
+        const mine=((pend&&pend.notifications)||[]).filter(n=>Object.values(NT_IDS).includes(+n.id));
+        if(mine.length)await LN.cancel({notifications:mine.map(n=>({id:+n.id}))});
+        if(!list||!list.length)return;
+        const perm=ask?await LN.requestPermissions():await LN.checkPermissions();
+        if(perm&&perm.display&&perm.display!=='granted')return;
+        await LN.schedule({notifications:list.filter(n=>NT_IDS[n.id]&&/^\d{1,2}:\d{2}$/.test(n.time)).map(n=>{const[h,m]=n.time.split(':').map(Number);return{id:NT_IDS[n.id],title:n.title,body:n.body,schedule:{on:{hour:h,minute:m},allowWhileIdle:true}};})});
+      }catch(e){}
+    };
+    // v2.122.0: 1回だけの通知（お試しが終わる前のお知らせ）。許可を聞かない（許可済みのときだけ）
+    N.notifyOnce=async function(id,at,title,body){
+      try{
+        const perm=await LN.checkPermissions();if(!perm||perm.display!=='granted')return false;
+        await LN.cancel({notifications:[{id}]}).catch(()=>{});
+        if(!(at instanceof Date)||at<=new Date())return false;
+        await LN.schedule({notifications:[{id,title,body,schedule:{at,allowWhileIdle:true}}]});return true;
+      }catch(e){return false;}
+    };
+    try{if(typeof lhApplyNotify==='function')lhApplyNotify();if(typeof renderNotifySettings==='function')renderNotifySettings();}catch(e){}
+  }
+
+  // ── 触覚（記録したときのトーストで軽く振動） ──
+  const HP=P.Haptics;
+  if(HP){
+    N.tap=function(){try{HP.impact({style:'LIGHT'});}catch(e){}};
+    const _toast=showToast;
+    showToast=function(msg){N.tap();return _toast.apply(this,arguments);};
+  }
+
+  // ── App Store のレビューのお願い（v2.122.1）。実際に出すかは iOS が決める。ボタンからは呼ばない ──
+  const RV=P.InAppReview;
+  if(RV){
+    const RV_KEY='lh_review_at';
+    window.lhMaybeAskReview=function(){
+      try{
+        const last=+localStorage.getItem(RV_KEY)||0;
+        if(Date.now()-last<120*86400000)return false;
+        const days=Object.keys(db.workouts||{}).filter(d=>(db.workouts[d]||[]).length).length;
+        if(days<3)return false;
+        setTimeout(()=>{
+          if(document.querySelector('.aic-ov'))return; // ふり返り・課金画面などが出ているときは出さない
+          localStorage.setItem(RV_KEY,String(Date.now()));
+          try{RV.requestReview();}catch(e){}
+        },2000);
+        return true;
+      }catch(e){return false;}
+    };
+  }
+
+  // ── 記録の控え（iOS がアプリの中の保存領域を消したときに戻す。写真は含まない） ──
+  const FS=P.Filesystem;
+  if(FS){
+    const FILE={path:'lifewith-backup.json',directory:'LIBRARY',encoding:'utf8'};
+    const MARK='lh_bk';
+    let ready=false,timer=null;
+    const keys=()=>{const a=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith('lifehub2')||k.startsWith('lh_')))a.push(k);}return a;};
+    async function writeBackup(){
+      try{
+        const id=Date.now().toString(36);
+        localStorage.setItem(MARK,id);
+        const data={};keys().forEach(k=>{data[k]=localStorage.getItem(k);});
+        await FS.writeFile(Object.assign({data:JSON.stringify({v:1,id,at:new Date().toISOString(),data})},FILE));
+      }catch(e){}
+    }
+    N.backupNow=writeBackup;
+    const later=()=>{if(!ready)return;clearTimeout(timer);timer=setTimeout(writeBackup,3000);};
+    const _save=save;
+    save=function(d){const r=_save.apply(this,arguments);later();return r;};
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&ready){clearTimeout(timer);writeBackup();}});
+    (async()=>{
+      try{
+        // 控えを書いた印が無い＝初めての起動か、保存領域が消えた
+        if(!localStorage.getItem(MARK)&&!sessionStorage.getItem('lh_bk_tried')){
+          sessionStorage.setItem('lh_bk_tried','1');
+          let b=null;try{b=JSON.parse((await FS.readFile(FILE)).data);}catch(e){}
+          if(b&&b.data&&Object.keys(b.data).some(k=>k.startsWith('lifehub2'))){
+            localStorage.clear();
+            Object.entries(b.data).forEach(([k,v])=>{if(typeof v==='string')localStorage.setItem(k,v);});
+            localStorage.setItem(MARK,b.id||'r');
+            localStorage.setItem('lh_bk_restored',b.at||'1');
+            location.reload();
+            return;
+          }
+        }
+        if(localStorage.getItem('lh_bk_restored')){localStorage.removeItem('lh_bk_restored');setTimeout(()=>showToast('記録を控えから戻しました'),800);}
+      }catch(e){}
+      ready=true;writeBackup();
+    })();
+  }
+})();
+// ── 週のリーグ（v2.121.0・友達が一番 v2.123.0） ─────────────────────────────
+// 1週間（月曜〜日曜）の「がんばりポイント」で競う。①友達の組（コードを送って誘う・一番の売り）②みんなのリーグ（同じ段の知らない人・参加は選べる。Duolingo のリーグの形）
+// 出会いの入口にしない（research/ranking_20261129.md）: 名前は決まった言葉から選ぶだけ・メッセージ/フォロー/プロフィール画面なし
+// 送るのは 端末のランダムなID・名前の番号・日ごとのポイントの数字だけ（記録の中身は送らない）
+var LH_LEAGUE_PROD_ON=false;  // 本番の Web: 本番 Worker に /league を入れたら true
+var LH_LEAGUE_NATIVE=false;   // iPhoneアプリ: 初回申請の後のアップデートで true
+const LG_DEV_URL='https://lifehub-dev-ai.y-atsuhisa7234.workers.dev'; // staging・手元の確認用（ジョブズ専用の dev Worker）
+const LG_KEY='lh_league';
+const LG_CARD_HIDE='lh_league_card_hide';
+const LG_APP_URL='https://apps.apple.com/jp/app/id6840505955';
+// Worker（worker.js の LG_ADJ / LG_ANI）と同じ順番にする
+const LG_ADJ=['コツコツな','ねばり強い','朝型の','元気な','しずかな','まっすぐな','のんびりな','燃える','ていねいな','早寝の','がまん強い','ほがらかな','ひたむきな','かろやかな','どっしりした','きらめく'];
+const LG_ANI=[['クマ','🐻'],['トラ','🐯'],['ウサギ','🐰'],['ペンギン','🐧'],['キツネ','🦊'],['オオカミ','🐺'],['ウマ','🐴'],['イルカ','🐬'],['フクロウ','🦉'],['パンダ','🐼'],['リス','🐿️'],['タカ','🦅'],['カメ','🐢'],['ライオン','🦁'],['コアラ','🐨'],['シカ','🦌']];
+const LG_TIER_IC=['🥉','🥈','🥇','💠','💎'];
+const LG_TIERS=['ブロンズ','シルバー','ゴールド','プラチナ','ダイヤ'];
+
+function lgNative(){try{return !!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());}catch(e){return false;}}
+function lgTestEnv(){try{return (typeof lhIsStaging==='function'&&lhIsStaging())||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);}catch(e){return false;}}
+function lhLeagueAvailable(){return lgNative()?LH_LEAGUE_NATIVE:(lgTestEnv()||LH_LEAGUE_PROD_ON);}
+function lgUrl(){return (lgTestEnv()&&!lgNative()?LG_DEV_URL:WORKER_URL)+'/league';}
+function lgState(){try{return JSON.parse(localStorage.getItem(LG_KEY)||'null');}catch(e){return null;}}
+function lgSave(s){try{if(s)localStorage.setItem(LG_KEY,JSON.stringify(s));else localStorage.removeItem(LG_KEY);}catch(e){}}
+function lgRand(n){return Math.floor(Math.random()*n);}
+
+// がんばりポイント（1日80まで）。重さ・体重・見た目では比べない
+function lhLeagueDayPts(ds){
+  let p=0;
+  const wo=(db.workouts||{})[ds]||[];
+  if(wo.length){const sets=wo.reduce((n,e)=>n+((e&&e.sets)||[]).length,0);p+=30+Math.min(20,sets);}
+  const m=(db.meals||{})[ds]||{};
+  p+=Math.min(20,['breakfast','lunch','dinner','snack'].filter(k=>(m[k]||[]).length).length*5);
+  const s=(db.sleep||{})[ds]||{};
+  if(s.bedtime&&s.wakeTime)p+=10;
+  if(s.bedtime&&typeof lhPromiseKept==='function'){try{if(lhPromiseKept(ds)===true)p+=5;}catch(e){}}
+  return Math.min(80,p);
+}
+function lgWeekDays(){
+  const t=new Date(todayStr()+'T00:00:00'),dow=(t.getDay()+6)%7,out=[];
+  for(let i=0;i<7;i++){const d=new Date(t);d.setDate(t.getDate()-dow+i);out.push(fmt(d));}
+  return out;
+}
+async function lgCall(body){
+  const res=await fetch(lgUrl(),{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(Object.assign({dev:lhDeviceId()},body))});
+  const d=await res.json().catch(()=>null);
+  if(!res.ok||!d||d.error)throw new Error((d&&d.error&&d.error.type)||('HTTP '+res.status));
+  return d;
+}
+async function lhLeagueSync(){
+  const s=lgState();if(!s||!lhLeagueAvailable())return null;
+  const d=await lgCall({action:'sync',a:s.a,b:s.b,pub:s.pub!==false,days:lgWeekDays().map(lhLeagueDayPts)});
+  const s2=lgState();if(!s2)return null; // 送っている間にやめた
+  s2.last=d;s2.syncAt=Date.now();lgSave(s2);
+  try{renderLeagueRow();}catch(e){}
+  return d;
+}
+// 先週の同じ曜日までのポイント（端末の記録から。1人でも「先週の自分」と比べられる）
+function lgPrevSoFar(){
+  const days=lgWeekDays(),t=todayStr();let sum=0;
+  days.forEach(ds=>{if(ds<=t){const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()-7);sum+=lhLeagueDayPts(fmt(d));}});
+  return sum;
+}
+function lgMineNow(){return lgWeekDays().map(lhLeagueDayPts).reduce((x,y)=>x+y,0);}
+function lgVsText(){
+  const now=lgMineNow(),prev=lgPrevSoFar(),df=now-prev;
+  return {now,prev,df,txt:`先週の同じ曜日まで ${prev} → 今週 ${now}（${df>=0?'+':''}${df}）`};
+}
+// プロフィールの行
+function renderLeagueRow(){
+  const row=document.querySelector('.me-row[data-me="league"]');if(!row)return;
+  row.hidden=!lhLeagueAvailable();
+  const v=document.getElementById('me-league-val');if(!v)return;
+  const s=lgState();
+  const f=s&&s.last&&s.last.friends;
+  v.textContent=!s?'友達と勝負':f&&f.members&&f.members.length>1?`友達の中で${f.rank}位`:s.last&&s.last.pub!==false&&s.last.rank?`${LG_TIER_IC[s.last.tier]||''} ${s.last.rank}位`:'参加中';
+  try{renderLeagueCard();}catch(e){}
+}
+// ホームのカード。参加前は「友達と1週間で勝負しよう」、参加中は順位と先週との比べ
+function renderLeagueCard(){
+  const el=document.getElementById('league-card');if(!el)return;
+  if(!lhLeagueAvailable()){el.hidden=true;return;}
+  const s=lgState();
+  if(!s){
+    let hide=0;try{hide=+localStorage.getItem(LG_CARD_HIDE)||0;}catch(e){}
+    if(Date.now()<hide){el.hidden=true;return;}
+    el.hidden=false;
+    el.innerHTML=`<div class="lgc-head"><span class="lgc-ic">🏆</span><div><b>友達と1週間で勝負しよう</b><small>記録するだけでポイント。コードを送るだけで、同じランキングに</small></div></div>
+      <div class="lgc-btns"><button type="button" class="aic-ok lgc-go">はじめる</button><button type="button" class="lgc-later">今はしない</button></div>`;
+    el.querySelector('.lgc-go').onclick=()=>openLeague();
+    el.querySelector('.lgc-later').onclick=()=>{try{localStorage.setItem(LG_CARD_HIDE,String(Date.now()+14*86400000));}catch(e){}el.hidden=true;};
+    return;
+  }
+  const d=s.last,f=d&&d.friends,v=lgVsText();
+  let main;
+  if(f&&f.members&&f.members.length>1)main=`<b>友達の中で ${f.rank}位</b><small>${f.members.length}人の組</small>`;
+  else if(f)main=`<b>友達を誘おう</b><small>コード ${esc(f.code)} を送ると、同じ組になれます</small>`;
+  else if(d&&d.pub!==false&&d.rank)main=`<b>${LG_TIER_IC[d.tier]||''}${esc(d.tierName||'')}リーグ ${d.rank}位</b><small>友達とも勝負できます</small>`;
+  else main=`<b>友達を誘おう</b><small>コードを作って送ると、友達と勝負できます</small>`;
+  el.hidden=false;
+  el.innerHTML=`<button type="button" class="lgc-tap"><span class="lgc-ic">🏆</span><span class="lgc-main">${main}</span><span class="lgc-pt"><b>${v.now}</b><small>今週のポイント</small></span></button>
+    <div class="lgc-vs ${v.df>=0?'up':'down'}">${esc(v.txt)}</div>`;
+  el.querySelector('.lgc-tap').onclick=()=>openLeague();
+}
+// トレーニングを終えたら、今日のポイントを見せる（参加中だけ）
+function lhLeagueNudge(){
+  if(!lhLeagueAvailable()||!lgState())return;
+  const p=lhLeagueDayPts(todayStr());
+  try{showToast(`🏆 今日 +${p}ポイント（今週 ${lgMineNow()}）`);}catch(e){}
+  setTimeout(()=>{lhLeagueSync().catch(()=>{});},1500);
+}
+// 名前（a: 言葉の番号, b: 動物の番号）
+function lgNameOf(a,b){return (LG_ADJ[a]||LG_ADJ[0])+(LG_ANI[b]||LG_ANI[0])[0];}
+function lgSheet(html){
+  document.getElementById('lg-ov')?.remove();
+  const ov=document.createElement('div');ov.className='aic-ov lg-ov';ov.id='lg-ov';
+  ov.innerHTML=`<div class="aic-sheet lg-sheet" role="dialog" aria-modal="true" aria-labelledby="lg-title">${html}</div>`;
+  ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});
+  document.body.appendChild(ov);
+  ov.querySelector('[data-x]')?.addEventListener('click',()=>ov.remove());
+  return ov;
+}
+const LG_HOW=`<ul class="lg-how">
+  <li><span>トレーニングした日</span><b>+30</b><small>＋セット数（20まで）</small></li>
+  <li><span>食事の記録（朝・昼・夜・間食）</span><b>1回 +5</b></li>
+  <li><span>睡眠の記録</span><b>+10</b><small>ねむりの約束を守れたら +5</small></li>
+</ul><p class="lg-note">重さや体重では比べません。1日80ポイントまで</p>`;
+function openLeague(){
+  if(!lhLeagueAvailable())return;
+  const s=lgState();
+  if(!s){_lgIntro();return;}
+  _lgBoard(s.last,true);
+  lhLeagueSync().then(d=>{if(d&&document.getElementById('lg-ov'))_lgBoard(d,false);}).catch(()=>{
+    const st=document.querySelector('#lg-ov .lg-status');if(st)st.textContent='つながりませんでした。時間をおいて開き直してください';
+  });
+}
+function _lgIntro(){
+  let a=lgRand(LG_ADJ.length),b=lgRand(LG_ANI.length);
+  const ov=lgSheet(`<div class="training-sheet-title" id="lg-title">🏆 週のリーグ<button class="training-sheet-close" data-x aria-label="閉じる">✕</button></div>
+    <p class="lg-lead"><b>友達と、1週間のがんばりポイントで勝負</b>できます。記録するだけでポイントがたまり、コードを送るだけで同じランキングに入れます。毎週月曜にリセット。</p>
+    <div class="lg-box"><div class="lg-box-h">ポイントのため方</div>${LG_HOW}</div>
+    <div class="lg-box"><div class="lg-box-h">ほかの人に見えるもの</div><p>名前・絵・今週のポイント・順位 <b>だけ</b></p>
+      <div class="lg-box-h">見えないもの</div><p>記録の中身・体重・年齢・性別・住んでいる所・ジム</p>
+      <p class="lg-note">メッセージやフォローの機能はありません。名前は下の言葉の組み合わせから選びます（自分では書けません）</p></div>
+    <div class="lg-namepick"><span class="lg-name-ic"></span><span class="lg-name-tx"></span><button type="button" class="lg-reroll">🎲 ほかの名前</button></div>
+    <label class="lg-agree lg-pub"><input type="checkbox" id="lg-pub" checked><span><b>みんなのリーグにも参加する</b><br><small>知らない人（最大20人）とも競います。${LG_TIER_IC.map((ic,i)=>ic+LG_TIERS[i]).join('→')}の段があり、上位5人が上の段へ。あとから変えられます</small></span></label>
+    <label class="lg-agree"><input type="checkbox" id="lg-agree"><span><a href="${legalUrl('terms')}" target="_blank" rel="noopener">利用規約</a>の「週のリーグ」（出会い・交際目的の利用の禁止など）に同意する</span></label>
+    <button type="button" class="aic-ok lg-join" disabled>はじめる</button>
+    <p class="lg-note">いつでもやめられます。やめると、サーバーにあるリーグの記録も消えます</p>`);
+  const paint=()=>{ov.querySelector('.lg-name-ic').textContent=LG_ANI[b][1];ov.querySelector('.lg-name-tx').textContent=lgNameOf(a,b);};
+  paint();
+  ov.querySelector('.lg-reroll').onclick=()=>{a=lgRand(LG_ADJ.length);b=lgRand(LG_ANI.length);paint();};
+  const ag=ov.querySelector('#lg-agree'),jb=ov.querySelector('.lg-join');
+  ag.onchange=()=>{jb.disabled=!ag.checked;};
+  jb.onclick=async()=>{
+    jb.disabled=true;jb.textContent='参加しています…';
+    lgSave({a,b,pub:!!ov.querySelector('#lg-pub').checked,at:new Date().toISOString()});
+    try{const d=await lhLeagueSync();if(d){_lgBoard(d,false);showToast('週のリーグに参加しました');}}
+    catch(e){lgSave(null);jb.disabled=false;jb.textContent='はじめる';showToast('つながりませんでした。時間をおいてお試しください');}
+  };
+}
+function _lgDaysLeft(next){
+  if(!next)return '';
+  const n=Math.round((new Date(next+'T00:00:00')-new Date(todayStr()+'T00:00:00'))/86400000);
+  return `あと${n}日（${+next.slice(5,7)}/${+next.slice(8)} 月曜に入れ替え）`;
+}
+function _lgBoard(d,loading){
+  const s=lgState();if(!s)return;
+  const days=lgWeekDays(),pts=days.map(lhLeagueDayPts),mine=pts.reduce((x,y)=>x+y,0);
+  const dl=['月','火','水','木','金','土','日'];
+  let res='';
+  if(d&&d.result&&s.resultSeen!==d.week){
+    const r=d.result,up=r.to>r.from,down=r.to<r.from;
+    res=`<div class="lg-result ${up?'up':down?'down':''}">${up?`🎉 先週は${r.rank}位！ ${LG_TIER_IC[r.to]}${LG_TIERS[r.to]}リーグに上がりました`:down?`先週は記録がありませんでした。${LG_TIERS[r.to]}リーグから、またはじめましょう`:`先週は${r.rank}位（${r.total}ポイント）。今週も続けましょう`}</div>`;
+    s.resultSeen=d.week;lgSave(s);
+  }
+  const f=d&&d.friends,pub=s.pub!==false;
+  const fl=f&&f.members?f.members.map((m,i)=>`<li class="lg-f${m.me?' me':''}"><span class="lg-rk">${i+1}</span><span class="lg-ic">${esc(m.icon)}</span><span class="lg-nm">${esc(m.name)}${m.me?' <small>（あなた）</small>':''}</span><span class="lg-pt">${m.total}</span></li>`).join(''):'';
+  const fbox=f?`<div class="lg-sec"><div class="lg-sec-h">👥 友達 <small>${f.members.length} / ${f.max||20}人</small></div>
+      <ol class="lg-list">${fl}</ol>
+      ${f.members.length<2?'<p class="lg-note">コードを送って、友達を誘いましょう。入ると、ここに並びます</p>':''}
+      <div class="lg-code"><span>コード</span><b>${esc(f.code)}</b><button type="button" class="aic-ok lg-share">友達に送る</button></div>
+      <button type="button" class="lg-link lg-fleave">この組からぬける</button></div>`
+    :`<div class="lg-sec"><div class="lg-sec-h">👥 友達と勝負する</div>
+      <p class="lg-note">コードを作って送ると、友達と同じランキングになります（20人まで）。見えるのは名前・絵・ポイントだけです</p>
+      <button type="button" class="aic-ok lg-fnew">コードを作って送る</button>
+      <div class="lg-fjoin"><input id="lg-code-in" inputmode="latin" autocapitalize="characters" autocomplete="off" maxlength="6" placeholder="もらったコード（6文字）" aria-label="友達のコード"><button type="button" class="aic-no lg-fjoin-btn">入る</button></div></div>`;
+  const list=d&&d.members?d.members.map((m,i)=>`${d.up&&i===d.up&&d.members.length>d.up?'<li class="lg-cut">ここまでが上の段へ</li>':''}<li class="lg-m${m.me?' me':''}"><span class="lg-rk">${i+1}</span><span class="lg-ic">${esc(m.icon)}</span><span class="lg-nm">${esc(m.name)}${m.me?' <small>（あなた）</small>':''}</span><span class="lg-pt">${m.total}</span></li>`).join(''):'';
+  const few=d&&d.members&&d.members.length<5?'<p class="lg-note">まだ参加している人が少ないグループです。参加する人が増えると、ここに並びます</p>':'';
+  const ov=lgSheet(`<div class="training-sheet-title" id="lg-title">🏆 週のリーグ<button class="training-sheet-close" data-x aria-label="閉じる">✕</button></div>
+    ${res}
+    <p class="lg-days">${d?_lgDaysLeft(d.next):''}</p>
+    <p class="lg-status">${loading?'最新の順位を読み込んでいます…':''}</p>
+    ${fbox}
+    ${pub?`<div class="lg-sec"><div class="lg-tier"><span class="lg-tier-ic">${d?LG_TIER_IC[d.tier]||'🥉':'🏆'}</span><span><b>みんなのリーグ・${d?esc(d.tierName):''}</b><small>知らない人と。上位${d&&d.up?d.up:5}人が上の段へ</small></span></div>
+    <ol class="lg-list">${list}</ol>${few}<button type="button" class="lg-link lg-pub-off">みんなのリーグをやめる（友達の組は続く）</button></div>`
+    :`<div class="lg-sec"><div class="lg-sec-h">🌏 みんなのリーグ</div><p class="lg-note">知らない人（最大20人）とも競えます。見えるのは名前・絵・ポイントだけです</p><button type="button" class="aic-no lg-pub-on">みんなのリーグにも参加する</button></div>`}
+    <div class="lg-box"><div class="lg-box-h">今週のあなた ${mine}ポイント</div><p class="lg-vs">${esc(lgVsText().txt)}</p><div class="lg-week">${pts.map((p,i)=>`<span class="lg-day${days[i]===todayStr()?' today':''}"><i style="height:${Math.round(p/80*36)+2}px"></i><small>${dl[i]}</small></span>`).join('')}</div></div>
+    <details class="lg-box"><summary>ポイントのため方</summary>${LG_HOW}</details>
+    <div class="lg-actions"><button type="button" class="aic-no lg-rename">名前を変える（${esc(lgNameOf(s.a,s.b))}）</button><button type="button" class="aic-no lg-leave">リーグをやめる</button></div>
+    <p class="lg-note">メッセージやフォローの機能はありません。困ったことがあれば <a href="mailto:lifewith.support@gmail.com?subject=${encodeURIComponent('週のリーグについて')}">lifewith.support@gmail.com</a> へ</p>`);
+  const refresh=async()=>{try{const d2=await lhLeagueSync();if(d2)_lgBoard(d2,false);}catch(e){showToast('つながりませんでした。時間をおいてお試しください');}};
+  const fcall=async(body,okMsg)=>{
+    try{const r=await lgCall(body);const s2=lgState();if(s2&&s2.last){s2.last.friends=r.friends;lgSave(s2);}_lgBoard(s2&&s2.last,false);renderLeagueRow();if(okMsg)showToast(okMsg);return r;}
+    catch(e){const m=String(e.message||'');showToast(m==='no_code'?'そのコードの組は見つかりませんでした':m==='full'?'その組はいっぱいです（20人まで）':m==='bad_code'?'コードは6文字です':'つながりませんでした。時間をおいてお試しください');return null;}
+  };
+  ov.querySelector('.lg-share')?.addEventListener('click',()=>lgShare(f.code));
+  ov.querySelector('.lg-fnew')?.addEventListener('click',async()=>{const r=await fcall({action:'friend_new'},'コードを作りました');if(r&&r.friends)lgShare(r.friends.code);});
+  ov.querySelector('.lg-fjoin-btn')?.addEventListener('click',()=>{const c=(ov.querySelector('#lg-code-in').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){showToast('コードは6文字です');return;}fcall({action:'friend_join',code:c},'友達の組に入りました');});
+  ov.querySelector('.lg-fleave')?.addEventListener('click',()=>{if(confirm('この友達の組からぬけますか？'))fcall({action:'friend_leave'},'友達の組からぬけました');});
+  ov.querySelector('.lg-pub-off')?.addEventListener('click',()=>{if(!confirm('みんなのリーグをやめますか？ 友達の組は続きます'))return;const s2=lgState();if(!s2)return;s2.pub=false;lgSave(s2);refresh();});
+  ov.querySelector('.lg-pub-on')?.addEventListener('click',()=>{const s2=lgState();if(!s2)return;s2.pub=true;lgSave(s2);refresh();});
+  ov.querySelector('.lg-rename').onclick=async()=>{
+    const s2=lgState();if(!s2)return;s2.a=lgRand(LG_ADJ.length);s2.b=lgRand(LG_ANI.length);lgSave(s2);
+    try{const d2=await lhLeagueSync();if(d2)_lgBoard(d2,false);}catch(e){_lgBoard(d,false);}
+  };
+  ov.querySelector('.lg-leave').onclick=async()=>{
+    if(!confirm('週のリーグをやめますか？ サーバーにあるリーグの記録も消えます'))return;
+    try{await lgCall({action:'leave'});}catch(e){showToast('つながりませんでした。時間をおいてお試しください');return;}
+    lgSave(null);ov.remove();renderLeagueRow();showToast('週のリーグをやめました');
+  };
+}
+// 友達に送る（シェアの画面。なければコピー）
+async function lgShare(code){
+  const text=`LifeWith の「週のリーグ」で1週間勝負しよう！ アプリの「プロフィール → 週のリーグ」でコード ${code} を入れてね`;
+  try{if(navigator.share){await navigator.share({text,url:LG_APP_URL});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text+' '+LG_APP_URL);showToast('送る文をコピーしました');}catch(e){showToast('コード: '+code);}
+}
+// 参加中なら、アプリを閉じるとき（10分に1回まで）と開いたとき（1時間に1回まで）にポイントを送る
+(function(){
+  const due=ms=>{const s=lgState();return s&&lhLeagueAvailable()&&(!s.syncAt||Date.now()-s.syncAt>ms);};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&due(10*60000))lhLeagueSync().catch(()=>{});});
+  setTimeout(()=>{try{renderLeagueRow();}catch(e){}if(due(60*60000))lhLeagueSync().catch(()=>{});},4000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{renderLeagueCard();}catch(e){}}});
+  // 記録を保存したらホームのカードの数字を直す（少しまとめてから）
+  if(typeof save==='function'){const orig=save;let t=0;save=function(){const r=orig.apply(this,arguments);clearTimeout(t);t=setTimeout(()=>{try{renderLeagueCard();}catch(e){}},400);return r;};}
+})();
+// ── プレミアムのお試し中に「お金を払う価値」を見せる（v2.122.0） ─────────────────
+// お試し中か・いつ終わるかは native.js の LH_NATIVE.trial（RevenueCat）。確認用に localStorage 'lh_trial_test' = {"ends":"YYYY-MM-DD"} でも動く
+// やること: ①ホームのカード（あと何日・使ってみたい6つ・できたこと）②終わる2日前のふり返り（1回だけ）と通知 ③使った機能に ✓
+const TR_KEY='lh_trial_log';
+const TR_NOTIFY_ID=9101;
+// [機能の名前(Worker の lh_feature), 絵, 名前, 説明, 開き方]
+const TR_ITEMS=[
+  ['plan','📅','AIに1週間のメニューを組んでもらう','予定と前回の重さ・睡眠に合わせて',()=>{if(typeof openTrainingSchedule==='function')openTrainingSchedule();setTimeout(()=>document.getElementById('ai-plan-btn')?.scrollIntoView({block:'center',behavior:'smooth'}),300);}],
+  ['recovery','💪','筋肉の回復をAIに判定してもらう','睡眠・食事・前回の量から15部位を判定',()=>{window._anaView='muscle';switchToTab('ana');setTimeout(()=>{if(typeof lhRunRecovery==='function')lhRunRecovery();},400);}],
+  ['report','📊','週のAIレポートを見る','1週間のふり返りと体調との関係',()=>{window._anaView='report';switchToTab('ana');}],
+  ['think','💭','じっくり考えるモードで相談する','AIの画面の 💭 を押してから質問',()=>{switchToTab('ai');setTimeout(()=>{const t=document.getElementById('ai-think-toggle');if(t&&!t.classList.contains('on'))t.click();},300);}],
+  ['album','📷','食事の写真アルバムを見る','食べた物をカロリーつきでふり返る',()=>{if(typeof openMealAlbum==='function')openMealAlbum();}],
+  ['suggest','✦','AIからの提案を受け取る','記録を見て、毎日ホームに届きます',()=>{switchToTab('cal');setTimeout(()=>{const c=document.getElementById('ai-suggest-card');if(c){c.scrollIntoView({block:'center',behavior:'smooth'});}if(typeof renderAiSuggest==='function')renderAiSuggest();},300);}],
+];
+function lhTrialInfo(){
+  try{
+    const t=(window.LH_NATIVE&&window.LH_NATIVE.trial)||JSON.parse(localStorage.getItem('lh_trial_test')||'null');
+    if(!t||!t.ends)return null;
+    const end=new Date(t.ends);if(isNaN(end))return null;
+    const ms=end-new Date();if(ms<=0)return null;
+    return {ends:end,days:Math.ceil(ms/86400000),willRenew:t.willRenew!==false,plan:t.plan||null};
+  }catch(e){return null;}
+}
+function _trLog(){try{return JSON.parse(localStorage.getItem(TR_KEY)||'null')||{};}catch(e){return {};}}
+function _trSave(l){try{localStorage.setItem(TR_KEY,JSON.stringify(l));}catch(e){}}
+function _trStart(l,info){
+  // お試しを始めた日（終わる日の30日前。分からなければ初めて見た日）
+  if(!l.start){const s=new Date(info.ends);s.setDate(s.getDate()-30);const f=fmt(s),t=todayStr();l.start=f<t?f:t;l.ends=info.ends.toISOString();}
+  return l;
+}
+function lhTrialMark(feature,ok){
+  const info=lhTrialInfo();if(!info)return;
+  const l=_trStart(_trLog(),info);l.tried=l.tried||{};
+  if(TR_ITEMS.some(i=>i[0]===feature))l.tried[feature]=true;
+  if(ok)l.ai=(l.ai||0)+1;
+  _trSave(l);
+  try{renderTrialCard();}catch(e){}
+}
+// AIの返事を受け取ったら記録（notices.js の lhOnAiResponse を包む）
+(function(){
+  if(typeof lhOnAiResponse!=='function')return;
+  const orig=lhOnAiResponse;
+  lhOnAiResponse=function(feature,d){
+    const r=orig.apply(this,arguments);
+    try{const okRes=d&&typeof d==='object'&&!d.error&&Array.isArray(d.content);if(okRes)lhTrialMark(feature,true);}catch(e){}
+    return r;
+  };
+  if(typeof openMealAlbum==='function'){const oa=openMealAlbum;openMealAlbum=function(){try{lhTrialMark('album',false);}catch(e){}return oa.apply(this,arguments);};}
+})();
+function lhTrialStats(){
+  const l=_trLog(),start=l.start||todayStr(),t=todayStr();
+  let wo=0,meals=0,sleep=0;
+  Object.keys(db.workouts||{}).forEach(ds=>{if(ds>=start&&ds<=t&&(db.workouts[ds]||[]).length)wo++;});
+  Object.keys(db.meals||{}).forEach(ds=>{if(ds>=start&&ds<=t){const m=db.meals[ds]||{};meals+=['breakfast','lunch','dinner','snack'].filter(k=>(m[k]||[]).length).length;}});
+  Object.keys(db.sleep||{}).forEach(ds=>{if(ds>=start&&ds<=t&&db.sleep[ds]&&db.sleep[ds].bedtime&&db.sleep[ds].wakeTime)sleep++;});
+  const tried=TR_ITEMS.filter(i=>(l.tried||{})[i[0]]).length;
+  return {ai:l.ai||0,wo,meals,sleep,tried,start};
+}
+function _trMd(d){return `${d.getMonth()+1}/${d.getDate()}`;}
+function _trPrice(){const p=(window.LH_NATIVE&&window.LH_NATIVE.prices)||{};return {m:p.month||LH_PRICE.month,y:p.year||LH_PRICE.year};}
+function renderTrialCard(){
+  const el=document.getElementById('trial-card');if(!el)return;
+  const info=lhTrialInfo();
+  if(!info){el.hidden=true;return;}
+  const l=_trStart(_trLog(),info);_trSave(l);
+  const st=lhTrialStats(),open=!l.folded;
+  el.hidden=false;
+  el.innerHTML=`<div class="tr-head"><span class="tr-badge">PREMIUM お試し中</span><b>あと${info.days}日</b><small>（${_trMd(info.ends)}まで）</small><button type="button" class="tr-fold" aria-expanded="${open}">${open?'たたむ':'ひらく'}</button></div>
+    ${open?`<div class="tr-sub">お試しのうちに使ってみよう <b>${st.tried} / ${TR_ITEMS.length}</b></div>
+    <div class="tr-items">${TR_ITEMS.map(([k,ic,name,desc])=>`<button type="button" class="tr-item${(l.tried||{})[k]?' done':''}" data-tr="${k}"><span class="tr-ic">${(l.tried||{})[k]?'✓':ic}</span><span class="tr-txt"><b>${esc(name)}</b><small>${esc(desc)}</small></span></button>`).join('')}</div>
+    <div class="tr-stats">この${Math.max(1,Math.round((new Date(todayStr())-new Date(st.start))/86400000)+1)}日で: AIに相談 <b>${st.ai}</b>回・トレーニング <b>${st.wo}</b>日・食事の記録 <b>${st.meals}</b>回</div>
+    <div class="tr-note">${info.willRenew?`続けるなら何もしなくてOKです。${_trMd(info.ends)}の24時間前までに解約すれば料金はかかりません。`:'自動更新はオフになっています。期間の終わりまでプレミアムを使えます。'}</div>`:''}`;
+  el.querySelector('.tr-fold').onclick=()=>{const x=_trLog();x.folded=!x.folded;_trSave(x);renderTrialCard();};
+  el.querySelectorAll('.tr-item').forEach(b=>b.onclick=()=>{const it=TR_ITEMS.find(i=>i[0]===b.dataset.tr);if(it)it[4]();});
+}
+// 終わる2日前（から終わるまで）に1回だけ「お試しのふり返り」
+function lhTrialRecap(force){
+  const info=lhTrialInfo();if(!info)return false;
+  const l=_trStart(_trLog(),info);
+  if(!force&&(info.days>2||l.recapFor===l.ends))return false;
+  l.recapFor=l.ends;_trSave(l);
+  const st=lhTrialStats(),pr=_trPrice(),plan=info.plan==='month'?`${pr.m} / 月`:info.plan==='year'?`${pr.y} / 年`:'選んだプランの料金';
+  document.getElementById('tr-ov')?.remove();
+  const ov=document.createElement('div');ov.className='aic-ov tr-ov';ov.id='tr-ov';
+  ov.innerHTML=`<div class="aic-sheet tr-sheet" role="dialog" aria-modal="true" aria-labelledby="tr-title">
+    <h3 id="tr-title">お試しのふり返り</h3>
+    <p class="tr-lead">プレミアムのお試しは <b>あと${info.days}日（${_trMd(info.ends)}まで）</b>です。</p>
+    <div class="tr-grid"><div><b>${st.ai}</b><small>AIに相談</small></div><div><b>${st.wo}</b><small>トレーニング日</small></div><div><b>${st.meals}</b><small>食事の記録</small></div><div><b>${st.sleep}</b><small>睡眠の記録</small></div></div>
+    <div class="tr-sub">使った機能 ${st.tried} / ${TR_ITEMS.length}</div>
+    <ul class="tr-list">${TR_ITEMS.map(([k,ic,name])=>`<li class="${(l.tried||{})[k]?'done':''}">${(l.tried||{})[k]?'✓':'・'} ${esc(name)}</li>`).join('')}</ul>
+    <p class="tr-note">${info.willRenew?`続けるなら何もしなくてOKです。${_trMd(info.ends)}から <b>${esc(plan)}</b> で自動で更新されます。やめるときは、${_trMd(info.ends)}の24時間前までに解約すれば料金はかかりません。`:'自動更新はオフになっています。期間の終わりまでプレミアムを使えます。'}</p>
+    <button type="button" class="aic-ok tr-keep">${info.willRenew?'このまま続ける':'閉じる'}</button>
+    <button type="button" class="aic-no tr-manage">サブスクリプションを確認・解約する</button>
+  </div>`;
+  document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.addEventListener('click',e=>{if(e.target===ov)close();});
+  ov.querySelector('.tr-keep').onclick=close;
+  ov.querySelector('.tr-manage').onclick=()=>{try{window.LH_NATIVE.manage();}catch(e){window.open('https://apps.apple.com/account/subscriptions','_blank');}};
+  return true;
+}
+// 終わる2日前の19時に通知（許可している人だけ。許可は聞かない）
+async function lhTrialScheduleNotify(){
+  const info=lhTrialInfo();if(!info||!info.willRenew||!(window.LH_NATIVE&&typeof window.LH_NATIVE.notifyOnce==='function'))return;
+  const l=_trStart(_trLog(),info);if(l.notifyFor===l.ends)return;
+  const at=new Date(info.ends);at.setDate(at.getDate()-2);at.setHours(19,0,0,0);
+  const st=lhTrialStats();
+  const ok=await window.LH_NATIVE.notifyOnce(TR_NOTIFY_ID,at,'プレミアムのお試しはあと2日です',`ここまでAIに${st.ai}回相談しました。続けるなら何もしなくてOK。やめるときは設定のサブスクリプションから`);
+  if(ok){const x=_trLog();x.notifyFor=l.ends;_trSave(x);}
+}
+function lhTrialTick(){
+  try{renderTrialCard();}catch(e){}
+  try{lhTrialRecap(false);}catch(e){}
+  try{lhTrialScheduleNotify();}catch(e){}
+}
+// 起動のあと（RevenueCat の結果が届くのを待つ）・プランが変わったとき・アプリに戻ったとき
+setTimeout(lhTrialTick,3500);
+document.addEventListener('lh-plan-change',()=>setTimeout(lhTrialTick,300));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lhTrialTick();});
 </script>
 <div id="lu-overlay" hidden style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;"></div>
 <div id="share-pv-modal" class="share-pv-modal" hidden>
