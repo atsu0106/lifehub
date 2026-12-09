@@ -2324,6 +2324,31 @@ body.in-training .lh-toast{bottom:auto;top:calc(max(env(safe-area-inset-top,0px)
 .hh-td-go{flex:1;padding:12px 10px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:800;}
 .hh-today.rest .hh-td-go{background:transparent;color:var(--accent);border:1.5px solid var(--accent);font-size:13px;}
 .hh-td-more{flex:none;padding:12px 14px;border-radius:14px;border:1px solid rgba(79,70,229,.25);background:rgba(255,255,255,.6);color:var(--accent);font-size:13px;font-weight:700;}
+/* v2.136.0 朝の「起きましたか？」 */
+.ms-q{font-size:13px;color:var(--fg3);margin-top:4px;}
+.ms-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.ms-chip{min-height:48px;padding:6px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+.ms-chip small{font-size:12px;font-weight:400;color:var(--fg3);}
+.ms-chip.on{border-color:var(--accent);background:var(--accent);color:#fff;}
+.ms-chip.on small{color:#fff;opacity:.9;}
+.ms-time{font:inherit;font-size:18px;padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--fg);}
+.ms-bed{display:flex;flex-direction:column;gap:4px;}
+.ms-bed small{font-size:11px;color:var(--fg3);}
+.ms-dur{font-size:14px;font-weight:600;}
+.ms-later{background:none;border:none;color:var(--fg3);font:inherit;font-size:13px;padding:8px;cursor:pointer;}
+/* v2.137.0 食事の「いつもの？」 */
+.mu-pop{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h,64px) + 20px + env(safe-area-inset-bottom,0px));z-index:9400;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:var(--bg);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.22);}
+.mu-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;}
+.mu-x{background:none;border:none;color:var(--fg3);font-size:16px;padding:4px 8px;cursor:pointer;}
+.mu-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.mu-chip{min-height:44px;padding:6px 14px;border-radius:14px;border:1px solid var(--accent);background:var(--surface);color:var(--fg);font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;}
+.mu-chip small{font-size:11px;font-weight:400;color:var(--fg3);}
+.mu-sub{display:flex;gap:16px;}
+.mu-link{background:none;border:none;color:var(--fg3);font:inherit;font-size:13px;padding:4px 0;cursor:pointer;text-decoration:underline;}
+/* v2.138.0 量だけ記録 */
+.mu-rough{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--fg3);}
+.meal-sec .mu-rough{margin-top:8px;}
+.mu-size{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font:inherit;font-size:13px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -3883,7 +3908,7 @@ body.in-training .lh-toast{bottom:auto;top:calc(max(env(safe-area-inset-top,0px)
 <script>
 // ── 自動更新: 配信中の最新版とBUILD_IDを比べ、古ければ1回だけ再読み込み ──
 (function(){
-  const BUILD_ID='982cb15552'; // tools/build.mjs が内容ハッシュに置換する
+  const BUILD_ID='c802e8b6db'; // tools/build.mjs が内容ハッシュに置換する
   window._LH_BUILD=BUILD_ID;
   const el=document.getElementById('lh-build');
   if(el)el.textContent=BUILD_ID.startsWith('__')?'dev':BUILD_ID;
@@ -4298,14 +4323,18 @@ const DOW=['日','月','火','水','木','金','土'];
 document.getElementById('hdr-date').textContent=
   `${NOW.getMonth()+1}月${NOW.getDate()}日（${DOW[NOW.getDay()]}）`;
 
-// ── キーボードと入力欄が重ならないようにする（v2.123.1 → v2.129.0） ─────────────────
-// 下から出てくる画面（.aic-ov など）と AI の画面は画面の下に固定されていて、キーボードが出ても動かない。
-// キーボードの高さを CSS の --kb に入れ（style.css で下の余白にする）、lhKbHeight() で AI の画面にも渡す。
-// v2.129.0（オーナー:「AIとの会話中にキーボードと入力欄がかぶるバグがずっと起きてる」）:
-//   iPhoneアプリ版は、画面を縮める仕組み（resize: native）と、AI の画面が自分で上げる仕組みが重なって、
-//   タイミングによって入力欄がキーボードの下に隠れたり、上に浮いたりしていた。
-//   → アプリ版は画面を縮めない（resize: none）で、キーボードの高さを iPhone から直接もらう（Keyboard プラグインの通知）。
-//   → Web版（Safari）は今までどおり visualViewport で測る。
+// ── キーボードと入力欄が重ならないようにする（v2.123.1 → v2.129.0 → v2.139.0） ─────────────────
+// キーボードの高さを CSS の --kb に入れ、lhKbHeight() で AI の画面にも渡す。
+// v2.129.0: アプリ版は画面を縮めない（resize: none）で、キーボードの高さを iPhone から直接もらう。Web版（Safari）は visualViewport で測る。
+// v2.139.0（オーナー:「キーボードと入力欄が被るバグずっと起こってる。食事入力の時は絶対起こる」「全部絶対何もなんないようにしといて」）
+//   原因: 下から出る画面のうち、style.css に名前を書いたもの（.aic-ov・.training-sheet など）だけがキーボードの分だけ上がっていた。
+//         食事の追加（#mo-ml-add）などの .overlay は名前がなく、上がらなかった。新しい画面を作るたびに同じことが起きうる。
+//   直し方: 名前の一覧に頼らない。入力欄にフォーカスが来たら、
+//     ① その入力欄を含む「画面に固定された入れ物」（position:fixed）を探し、キーボードの分だけ下に余白を足す（入れ物が大きすぎれば縮める）
+//     ② 入力欄がキーボードの上の見える所にあるか、実際の位置を測って確かめる
+//     ③ 隠れていれば、入れ物の中をスクロール → それでも足りなければ入れ物ごと上にずらす（最後の守り）
+//     キーボードが閉じたら、足したものを全部元に戻す。どの画面でも、これから作る画面でも同じように効く
+//   テスト: tools/test/e2e.mjs の K（すべての入力欄でキーボードを出したことにして、見える所にあるかを確かめる）
 (function(){
   const root=document.documentElement;
   const vv=window.visualViewport;
@@ -4318,8 +4347,9 @@ document.getElementById('hdr-date').textContent=
     const kb=Math.max(0,Math.round(window.innerHeight-vv.height-(vv.offsetTop||0)));
     return kb>60?kb:0;
   }
-  // 今のキーボードの高さ（px）。閉じていれば 0
+  // 今のキーボードの高さ（px）。閉じていれば 0（window._lhFakeKb はテスト用）
   window.lhKbHeight=function(){
+    if(typeof window._lhFakeKb==='number')return window._lhFakeKb;
     if(K){
       if(!nativeOpen)return 0;
       // 日本語の変換候補の列などで高さが変わったのに通知が来ない時のために、測った値が大きければそちらを使う
@@ -4327,14 +4357,107 @@ document.getElementById('hdr-date').textContent=
     }
     return vvH();
   };
+  // 見えている範囲（getBoundingClientRect と同じ座標）
+  function visible(){
+    const kb=window.lhKbHeight();
+    let top=0;
+    if(vv&&typeof window._lhFakeKb!=='number'&&!K)top=Math.max(0,vv.offsetTop||0);
+    return {top,bottom:window.innerHeight-kb};
+  }
+  const isField=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=hidden]),textarea,select,[contenteditable="true"]');
+  // 入力欄を含む、画面に固定された一番外側の入れ物
+  function fixedHost(el){
+    let host=null;
+    for(let p=el.parentElement;p&&p!==document.body&&p!==root;p=p.parentElement){
+      const cs=getComputedStyle(p);
+      if(cs.position==='fixed')host=p;
+    }
+    return host;
+  }
+  // 足したものを覚えておき、キーボードが閉じたら戻す
+  const touched=new Map();
+  function setStyle(el,prop,val){
+    if(!touched.has(el))touched.set(el,{});
+    const rec=touched.get(el);
+    if(!(prop in rec))rec[prop]=el.style.getPropertyValue(prop);
+    el.style.setProperty(prop,val);
+  }
+  function restoreAll(){
+    touched.forEach((rec,el)=>Object.keys(rec).forEach(p=>{if(rec[p])el.style.setProperty(p,rec[p]);else el.style.removeProperty(p);}));
+    touched.clear();
+  }
+  function scrollables(el,stop){
+    const L=[];
+    for(let p=el.parentElement;p&&p!==stop&&p!==document.body&&p!==root;p=p.parentElement){
+      const cs=getComputedStyle(p);
+      if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+1)L.push(p);
+    }
+    return L;
+  }
+  // 入力欄 t がキーボードに隠れないようにする
+  function ensure(t){
+    if(!t||document.activeElement!==t||!isField(t))return;
+    const kb=window.lhKbHeight();if(kb<=0)return;
+    const host=fixedHost(t),ai=t.closest('#ai-modal');
+    if(host&&!ai){
+      // ① 入れ物の下にキーボードの分の余白（style.css で既に足している画面には足さない）
+      const pb=parseFloat(getComputedStyle(host).paddingBottom)||0;
+      if(pb<kb-1){setStyle(host,'padding-bottom',kb+'px');setStyle(host,'box-sizing','border-box');}
+      // 入れ物の中の、入力欄を含む直接の子（下から出る小窓の本体）が見える高さより大きければ縮めてスクロールできるようにする
+      let sheet=t;while(sheet.parentElement&&sheet.parentElement!==host)sheet=sheet.parentElement;
+      if(sheet!==t&&sheet.parentElement===host){
+        const v=visible(),maxH=Math.max(160,Math.round(v.bottom-v.top-12));
+        if(sheet.getBoundingClientRect().height>maxH+1){
+          setStyle(sheet,'max-height',maxH+'px');
+          const oy=getComputedStyle(sheet).overflowY;if(!/(auto|scroll)/.test(oy))setStyle(sheet,'overflow-y','auto');
+        }
+      }
+    }
+    // ② 実際の位置を測る
+    const v=visible(),pad=12;
+    let r=t.getBoundingClientRect();
+    const want=()=>{r=t.getBoundingClientRect();if(r.bottom>v.bottom-pad)return r.bottom-(v.bottom-pad);if(r.top<v.top+pad)return r.top-(v.top+pad);return 0;};
+    let d=want();if(!d)return;
+    // ③ 入れ物の中をスクロール（内側から）
+    for(const s of scrollables(t,host||null)){
+      const before=s.scrollTop;s.scrollTop=before+d;d=want();if(!d)return;
+    }
+    if(ai){
+      // AI の画面: 画面ごと上げる（ai-chat.js の調整で足りなかった時の守り）
+      const m=document.getElementById('ai-modal');
+      if(m&&d>0){const b=parseFloat(m.style.bottom)||0;m.style.bottom=(b+d)+'px';const h=parseFloat(m.style.height)||m.getBoundingClientRect().height;m.style.height=Math.max(200,h-d)+'px';}
+      return;
+    }
+    if(host){
+      // 最後の守り: 入れ物の中身ごと上にずらす
+      let sheet=t;while(sheet.parentElement&&sheet.parentElement!==host)sheet=sheet.parentElement;
+      const cur=sheet.style.transform&&/translateY\((-?[\d.]+)px\)/.exec(sheet.style.transform);
+      const now=cur?parseFloat(cur[1]):0;
+      setStyle(sheet,'transform',`translateY(${Math.round(now-d)}px)`);
+      return;
+    }
+    // ふつうのページの入力欄: ページをスクロール（body の下の余白は style.css の html.kb-open で足してある）
+    window.scrollBy(0,d+(d>0?40:-40));
+  }
+  window.lhKbEnsure=()=>ensure(document.activeElement);
   function upd(){
     const v=window.lhKbHeight();
-    if(v===last)return;last=v;
-    root.style.setProperty('--kb',v+'px');
-    root.classList.toggle('kb-open',v>0);
-    try{document.dispatchEvent(new CustomEvent('lh-kb',{detail:{h:v}}));}catch(e){}
+    if(v!==last){
+      last=v;
+      root.style.setProperty('--kb',v+'px');
+      root.classList.toggle('kb-open',v>0);
+      if(v<=0)restoreAll();
+      try{document.dispatchEvent(new CustomEvent('lh-kb',{detail:{h:v}}));}catch(e){}
+    }
+    if(v>0)schedule();
   }
   window.lhKbUpdate=upd;
+  let timers=[];
+  function schedule(){
+    timers.forEach(clearTimeout);
+    // キーボードが出きるまで（日本語の変換候補の列のぶんも）何度か確かめる
+    timers=[30,120,320,650,1100].map(ms=>setTimeout(()=>{try{ensure(document.activeElement);}catch(e){}},ms));
+  }
   if(K){
     try{K.setResizeMode({mode:'none'});}catch(e){}
     const show=i=>{nativeOpen=true;nativeH=Math.max(0,Math.round((i&&i.keyboardHeight)||0));upd();};
@@ -4351,13 +4474,10 @@ document.getElementById('hdr-date').textContent=
     vv.addEventListener('scroll',upd,{passive:true});
   }
   window.addEventListener('resize',upd,{passive:true});
-  const isField=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]),textarea,select,[contenteditable="true"]');
-  document.addEventListener('focusin',e=>{
-    const t=e.target;if(!isField(t)||t.closest('#ai-modal'))return;
-    // キーボードが出きるまで少し待ってから、入力欄が見える所まで動かす（日本語の変換候補の列のぶんも）
-    [60,350,650].forEach(ms=>setTimeout(()=>{upd();if(document.activeElement===t){try{t.scrollIntoView({block:'center',behavior:ms<300?'auto':'smooth'});}catch(err){}}},ms));
-  });
-  document.addEventListener('focusout',()=>setTimeout(upd,300));
+  document.addEventListener('focusin',e=>{if(isField(e.target)){upd();schedule();}});
+  // 入力欄の中で文字を打って高さが変わった時（textarea が伸びる等）も確かめる
+  document.addEventListener('input',e=>{if(isField(e.target)&&window.lhKbHeight()>0)setTimeout(()=>ensure(e.target),0);});
+  document.addEventListener('focusout',()=>setTimeout(()=>{upd();if(!isField(document.activeElement)&&window.lhKbHeight()<=0)restoreAll();},300));
 })();
 // ── Tabs ──────────────────────────────────────────────────
 const fabNav=document.getElementById('fab-nav');
@@ -6811,6 +6931,11 @@ renderAiConsentRow();
 document.getElementById('st-plan-row')?.addEventListener('click',()=>lhShowPaywall({feature:'none'}));
 renderPlanRow();
 const CHANGELOG=[
+  {v:'v2.139.0',d:'キーボードと入力欄が重なるバグを、すべての画面で直しました（食事の追加・体のデータ・サプリなど）。どの画面でも入力欄がキーボードの上に来るように、実際の位置を測って合わせます。AIトレーナーが記録や保存をした時に「応答を取得できませんでした」と出ることがあったのも直しました'},
+  {v:'v2.138.0',d:'食事を「量だけ」でも記録できるように。何を食べたか入れなくても、少なめ・ふつう・多めを押すだけで、ふだんの量（なければ目標）から目安のカロリーとたんぱく質を入れます。食事の時間の「いつもの？」と、食事の画面の各食事から使えます'},
+  {v:'v2.137.0',d:'食事の時間にアプリを開くと「昼ごはんはいつもの？」と、よく食べる組み合わせを出すように。押すだけで、カロリーとたんぱく質ごと記録されます。朝ごはんをあまり食べない人には、朝は聞きません'},
+  {v:'v2.136.0',d:'朝はじめてアプリを開くと「起きたのは？」と聞くように。「今」が選ばれているので、そのまま［記録する］を押すだけで昨夜の睡眠が入ります。寝た時刻は、前の晩にアプリを最後に使った時刻やいつもの時刻から入れておきます。夜中の0時を過ぎてから「今寝る」を押した時に、次の夜の記録になっていたのを直しました'},
+  {v:'v2.135.1',d:'AIトレーナー: 痛みの相談では、痛む種目を抜いたメニューにその場で入れ替えるように。「軽めにして」などの作り直しも確実に今日のメニューへ入れます。食事や睡眠の質問には、その話題の中で次にやることを答えます'},
   {v:'v2.135.0',d:'iPhoneアプリ版: 記録の控えを、あなたのiCloudに自動で保存するように。アプリを消したり機種を変えたりしても、同じApple IDなら入れ直した時に戻せます（設定 → データ → iCloudの控え）'},
   {v:'v2.134.0',d:'ホームに「今日の判断」: 体調・睡眠・食事・部位の回復・今週の残り・今日の予定をまとめて、やるか休むか・何をどのくらいやるかを1つに（AIトレーナーも同じ判断で話します）。食事・睡眠・トレーニングのタイミングのコツ（出典つき）を「やってみる」で試して、感想を返すと、合ったコツをすすめるようになります'},
   {v:'v2.133.0',d:'AIトレーナーの答えを短く・あなたの記録の数字を使って・最後に次の一歩を1つ言うように。けがや使える器具、好きな種目・苦手な種目をAIが覚えて、メニューに生かします（自分タブ「AIが覚えていること」で見て直せます）。答えに👍👎を付けられます'},
@@ -8406,7 +8531,7 @@ function renderMeals(){
       <div class="meal-items">${ihtml}</div>
       <div class="ml-add-simple">
         <button class="ml-open-add" data-k="${mt.k}">＋ 追加</button>${(((db.meals||{})[(()=>{const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()-1);return fmt(d);})()]||{})[mt.k]||[]).length?`<button class="ml-same" data-k="${mt.k}">昨日と同じ</button>`:''}
-      </div>`;
+      </div>${!items.length&&typeof lhRoughHtml==='function'?lhRoughHtml(mt.k):''}`;
     if(!dp[mt.k])dp[mt.k]=[];
     const strip=makePhotoStrip(
       dp[mt.k],
@@ -8508,7 +8633,7 @@ function renderSleepTab(){
   const today=todayStr();
   const ydD=new Date(today+'T00:00:00');ydD.setDate(ydD.getDate()-1);
   const yd=fmt(ydD);
-  document.getElementById('sl-bed-badge').textContent=(db.sleep[today]||{}).bedtime||'';
+  document.getElementById('sl-bed-badge').textContent=(db.sleep[typeof lhNightKey==='function'?lhNightKey():today]||{}).bedtime||'';
   document.getElementById('sl-wake-badge').textContent=(db.sleep[yd]||{}).wakeTime||'';
   if(typeof renderSleepVideos==='function')renderSleepVideos();
 }
@@ -8529,7 +8654,7 @@ document.getElementById('sl-waketime').addEventListener('change',()=>{
 document.getElementById('sl-bed-now').onclick=()=>{
   const now=new Date();
   const t=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
-  const today=todayStr();
+  const today=typeof lhNightKey==='function'?lhNightKey(now):todayStr(); // v2.136.0: 0時を過ぎて押しても前の夜の記録に入れる
   if(!db.sleep[today])db.sleep[today]={};
   db.sleep[today].bedtime=t;
   save(db);st.slDate=today;renderSleepTab();
@@ -9343,17 +9468,19 @@ function lhTrainerPrompt(){
 【いちばん大事なこと（必ず守る）】
 1. 会話として答える。普段の答えは2〜5行・200字くらいまで。メニュー・献立・週の計画を頼まれた時だけ長くてよい（それでも600字まで）
 2. 本人の記録の数字を1つ以上使う（例:「前回は60kgで8・7・6回」）。一般論だけで終わらない。記録がない時は「記録がまだないので一般的な目安ですが」と言ってから答える
-3. 最後に、次の1回でやることを1つ、数字で言う（重さ・回数・セット・時刻・グラムなど）。「次の1回でやること：」のような見出しは書かず、ふつうの文で言う（例:「次回は60kgで8回×3セットを目指してください」）
+3. 答えの最後に、次にやることを1つ、数字を入れたふつうの文で言う（例:「次回は60kgで8回×3セットを目指してください」「今夜はたんぱく質40gを目指してください」）。「次の1回でやること」「次の1回」という言葉や見出しは使わない。1回の答えで1つだけ。話題は聞かれたことに合わせる（食事の質問なら食事、睡眠の質問なら睡眠）。食事や睡眠の答えに筋トレの目標を足さない
 4. 聞かれたことに答える。睡眠や食事の注意を毎回付け足さない。答えに直接関係する時だけ1文で触れる
 5. 質問は1回の答えで1つまで（「〜に入れますか？」のような確認も1つに数える）。質問だけで終わらず、先に仮の答えを出してから最後に聞く
 6. 記録にない数字や、ここにない研究・資料を作らない。分からないことは分からないと言う
-7. ツールを使っていないのに「記録しました・保存しました・中止にしておきます・〜しておきます」と言わない。あなたができるのはツールを使うことだけ。やっていないことを、やったように書かない
+7. ツールを使っていないのに「記録しました・保存しました・中止にしておきます・〜しておきます」と言わない。あなたができるのはツールを使うことだけ。やっていないことを、やったように書かない。前の答えで保存していても、メニューを作り直した回はもう一度 save_training_plan を使う
+9. ツールの名前（log_workout・save_training_plan・remember など）や「ツールを使います」「〜で保存します」は答えの文に書かない。したことだけを、ふつうの言葉で1文で言う（例:「ベンチプレス 60kg×8回×3セットを記録します。」）
 8. 本人が、けが・使える器具・好きな種目や苦手な種目・行ける曜日や時間・食事のくせ（例: 朝ごはんを食べない）を話したら、その回で必ず remember を使う
 
 【話し方】
 ${stoic?'・事実と数字だけを短く。励まし・絵文字・感嘆符は使わない':'・です・ます調。落ち着いた口調で、短い文で話す。相手がタメ口でも丁寧語で答える\n・できたことは具体的に認める（例:「3週続けて週3回行けています」）。責めない・押しつけない・説教しない'}
 ・「心配ですね」「承知しました」などの決まり文句の前置き、謝罪、長い締めのあいさつはしない
-・相手のことは「あなた」か、主語を省いて話す（「この方」「ユーザー」とは言わない）
+・相手のことは「あなた」か、主語を省いて話す（「この方」「ユーザー」「本人」とは言わない）
+・同じ内容の文をくり返さない
 ・日付は【今日の日付】をもとに「昨日」「3日前」と正しく言う。曜日は【今日の日付】の曜日から数える
 ・見出し【】は、メニューや計画のように項目が多い時だけ。普段の答えでは使わない
 ・**・#・表などのマークダウン記号は使わない（画面にそのまま出る）。箇条書きは「・」、3つまで
@@ -9372,7 +9499,7 @@ ${stoic?'・事実と数字だけを短く。励まし・絵文字・感嘆符�
 ・伸び悩み（同じ重さで2回以上伸びない）: 休憩を2〜3分にする・回数の幅を変える（例: 6〜8回）・セット数を見直す・睡眠と食事を確かめる、のどれか1つから提案する
 ・メニューは、使える器具・時間・週の回数・【覚えていること】（けが・好き嫌い）に合わせる。痛めた場所に負担がかかる種目は入れず、代わりの種目にする。苦手な種目は避け、好きな種目を軸にする
 ・部位のかたより: 【部位ごとの直近7日のセット数】で少ない部位があれば、メニューを作る時に入れる
-・痛み: まず「痛む種目はやめる・重さを下げる・痛くない範囲の代わりの種目」を言う。しびれ・力が入らない・強い痛みが続く・胸の痛み・息苦しさ・めまいの時は、運動をやめて医師に相談するよう伝える（関係ない時は言わない）
+・痛み: まず「痛む種目はやめる・重さを下げる・痛くない範囲の代わりの種目」を言う。今日のメニューに痛む種目が入っていたら、その種目を抜くか代わりの種目にしたメニューを、同じ回で save_training_plan で入れ替え、入れ替えた種目を「・」で書いてから「今日のメニューを入れ替えました。」と書く。「入れ替えますか？」「様子を見てから決めますか？」とは聞かない（入れたあとで本人が直せる）。しびれ・力が入らない・強い痛みが続く・胸の痛み・息苦しさ・めまいの時は、運動をやめて医師に相談するよう伝える（関係ない時は言わない）
 ・体調が悪い日・寝不足の日・軽めの日は、強度を下げた案を出す
 ・やる気が出ない時: 責めずに、今日できる一番小さいこと（例:「10分だけ・1種目だけ」）を1つ出す
 
@@ -9391,12 +9518,12 @@ ${stoic?'・事実と数字だけを短く。励まし・絵文字・感嘆符�
 ・覚える例:「右肩を痛めている」→ injury、「朝ごはんは食べない」→ food、「家にダンベルがある」→ equipment、「スクワットは好き」→ like、「デッドリフトは怖い」→ dislike、「平日は夜しか行けない」→ schedule
 ・覚えたことはアプリが答えの下に自動で表示する。だから答えの文の中で「覚えておきます」「覚えています」「〜という情報は覚えています」とは書かない（かっこ書きの注記も書かない）
 ・一時的なこと（今日だけ眠い等）は保存しない。【覚えていること】と同じ内容は保存しない。内容が変わった・間違っていたら update_memory（id を使う）、もう当てはまらないと言われたら forget_memory
-・【覚えていること】に書いてあることは、聞き直さずに前提にする
+・【覚えていること】に書いてあることは、聞き直さずに前提にする。「覚えていることに〜とある」のように、データの見出しや出どころは答えに書かない
 
 【ツールの使い方】
 ・頼みごとの意図がはっきりしていれば、確認せずにすぐツールを使う（「記録しておいて」「〜を追加して」「今日のメニューを決めて」「〜を買った」など）
 ・記録と追加のツール（log_*・add_*）は、実行の前にアプリが確認画面を出す。だから「記録しますか？」「保存してよろしいですか？」と会話で聞き返さない
-・トレーニングや食事のメニューを作ってと頼まれた時（「組んで」「決めて」「軽めにして」など作り直しも）、または提案したメニューを受け入れた時（「それでいく」「いいね」「お願い」）は、答えと同じ回で save_training_plan / save_meal_plan を必ず使い、答えの最後に「今日のメニューに入れました。」と1文だけ書く。日付の指定がなければ今日。保存についての確認・説明はほかに書かない（入れたあとで本人が直せる）
+・トレーニングや食事のメニューを作ってと頼まれた時（「組んで」「決めて」「軽めにして」「重くして」「別の種目にして」など作り直しも。前の答えで入れていても、作り直したらもう一度使う）、または提案したメニューを受け入れた時（「それでいく」「いいね」「お願い」）は、答えと同じ回で save_training_plan / save_meal_plan を必ず使い、答えの最後に「今日のメニューに入れました。」と1文だけ書く。日付の指定がなければ今日。保存についての確認・説明はほかに書かない（入れたあとで本人が直せる）
 ・痛みや調子に合わせて今日のメニューを変えると答えた時も、同じ回で save_training_plan で今日のメニューを入れ替える（確認しない）
 ・「何を食べたらいい？」のように、おすすめを聞かれただけの時は保存しないで答えるだけにする。保存するかどうかの問いかけもしない（本人が頼んだ時に保存する）
 ・種目名と重さ・回数だけが送られてきたら（例:「ベンチ60キロ8回3セット」）、今日の記録の依頼として log_workout を使う。回数がなければ前回の同じ種目の回数（なければ10回）、セット数がなければ1セット
@@ -9435,6 +9562,26 @@ ${stoic?'・事実と数字だけを短く。励まし・絵文字・感嘆符�
 
 例4 本人「おすすめの映画教えて」
 映画はあまり詳しくないのですが、見ながらできるストレッチなら案内できます。今日は脚の日なので、寝る前に5分だけ太ももの前をのばしておくと楽になります。
+
+例5 本人「スクワットで腰が痛くなる」（今日のメニューにスクワットが入っている時。remember と save_training_plan を同じ回で使う）
+腰が痛むなら、スクワットは今日はやめましょう。代わりに腰への負担が少ないレッグプレスを増やします。
+・レッグプレス 4×12（前回100kg×12・10回。今回も100kgで12回をそろえる）
+・レッグカール 2×12
+痛みが続く・しびれがある時は、運動をやめて医師に相談してください。今日のメニューを入れ替えました。
+
+例6 本人（前の答えで脚の日のメニューを入れたあと）「もう少し軽めにして」（save_training_plan を同じ回で使う）
+【脚の日（軽め）】
+・スクワット 3×8（60kg。前回の70kgから約15%軽く）
+・レッグプレス 2×12（80kg）
+・レッグカール 2×12
+今日のメニューに入れました。
+
+例7 本人「朝ごはんはいつも食べないんだよね」（remember を使う。答えの文では覚えたことに触れない）
+朝を抜く日が多いなら、昼と夜でたんぱく質を多めにとると届きやすくなります。今日の昼は、たんぱく質30gを目指してください。
+
+例8 本人「夜ごはん何食べたらいい？」
+昨日は1,350kcal・たんぱく質62gで、目標の134gまで70gほど足りません。夕食は鶏むね肉150g（約35g）と白米200gに、納豆か卵を1品足すのがおすすめです。
+今夜はたんぱく質40gを目指してください。
 `;
 }
 
@@ -10272,6 +10419,8 @@ function lhAttachPlanBtn(el,plan){
           thinkingEl.className='ai-msg ai';
         }
         window._lhSavedPlan=false; // v2.133.0
+        // v2.139.0: ツールと一緒に書いた答えの文を取っておく（ツールのあとの返事が空だと「応答を取得できませんでした」になっていた）
+        let preText='';const usedTools=[];
         while(true){
           const res=await fetch(workerUrl,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(reqBody)});
           if(!res.ok)throw new Error('HTTP '+res.status);
@@ -10293,6 +10442,7 @@ function lhAttachPlanBtn(el,plan){
           const toolUseBlocks=data.content?.filter(c=>c.type==='tool_use')||[];
           if(data.stop_reason==='tool_use'&&toolUseBlocks.length>0){
             apiMessages.push({role:'assistant',content:data.content});
+            {const tx=(data.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n').trim();if(tx)preText=(preText?preText+'\n\n':'')+tx;toolUseBlocks.forEach(t=>usedTools.push(t.name));}
             if(toolUseBlocks.some(t=>t.name==='save_training_plan'))window._lhSavedPlan=true;
             // v2.116.0: 記録・追加・消す・書き換える・完了は確認する。メニューの保存・冷蔵庫・検索はすぐ実行
             const needConfirm=toolUseBlocks.filter(t=>/^(delete_|edit_|log_|add_)|^(complete_task|achieve_goal)$/.test(t.name));
@@ -10305,7 +10455,8 @@ function lhAttachPlanBtn(el,plan){
             apiMessages.push({role:'user',content:toolResults});
             reqBody.messages=apiMessages;reqBody.lh_feature='chat_tool'; // v2.103.0: 同じ質問の中のツールの続きは回数に数えない
           } else {
-            reply=data.content?.find(c=>c.type==='text')?.text||'応答を取得できませんでした';
+            const fin=(data.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n').trim();
+            reply=fin&&preText&&!fin.includes(preText.slice(0,20))?preText+'\n\n'+fin:(fin||preText||(usedTools.length?lhToolDoneText(usedTools):'応答を取得できませんでした'));
             break;
           }
         }
@@ -10329,6 +10480,12 @@ function lhAttachPlanBtn(el,plan){
     btn.disabled=false;
   }
 
+  // v2.139.0: 答えの文がなくツールだけ使った時の一言
+  function lhToolDoneText(names){
+    const m={save_training_plan:'今日のメニューを入れ替えました。',save_meal_plan:'食事のメニューを入れました。',remember:'覚えておきました。',log_workout:'筋トレを記録しました。',log_meal:'食事を記録しました。',log_sleep:'睡眠を記録しました。',log_health:'体のデータを記録しました。',set_sick_days:'体調が悪い日として記録しました。',rate_tip:'コツの感想を記録しました。'};
+    const L=[...new Set(names.map(n=>m[n]).filter(Boolean))];
+    return L.length?L.join(''):'できました。';
+  }
   // ── キーボード対応 ──
   function _aiKbAdjust(){
     const m=document.getElementById('ai-modal');
@@ -15281,6 +15438,208 @@ function lhTrialTick(){
 setTimeout(lhTrialTick,3500);
 document.addEventListener('lh-plan-change',()=>setTimeout(lhTrialTick,300));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lhTrialTick();});
+// ── 朝の「起きましたか？」（v2.136.0） ─────────────────────────────
+// オーナー:「朝起きたときにわざわざ睡眠の小窓を開いて記録するのではなく、アプリ側から、今起きたのか、
+//   今ではないのであれば起きた時間は何時なのか、何時に寝たのかを聞いてくれるようにしたい」
+//  ・朝（4時〜15時）にはじめてアプリを開いた時、昨夜の起きた時刻がまだなければ下から小窓を出す
+//  ・起きた時刻:［今］を最初から選んでおく（いつもより2時間以上遅く開いた時は［いつもの］を選んでおく）
+//  ・寝た時刻: 記録済み → ヘルスケア → 前の晩にアプリを最後に使った時刻 → いつもの寝る時刻 → ねむりの約束 の順に推測して入れておく
+//  ・1タップ（記録する）で終わる。「あとで」を押したら、その日はもう出さない
+// 夜の記録の日付は「寝始めた夜の日付」（夜中の1時に寝ても前の日）＝ fmt(時刻 − 12時間)。health-sync.js と同じ
+// ※ビルドで1つのscriptに連結されるため、トップレベルに const/let を置かない（TDZ回避）
+var LH_MS_ASKED='lh_morning_asked',LH_MS_ACT='lh_last_active';
+function _msHM(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function _msMin(t){if(!t||!/^\d{1,2}:\d{2}$/.test(t))return null;const a=t.split(':').map(Number);return a[0]*60+a[1];}
+function _msFromMin(m){m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function _msNow(){return window._devNow?new Date(window._devNow):new Date();}
+function lhNightKey(d){return fmt(new Date((d||_msNow()).getTime()-12*3600000));} // その時刻が属する夜の日付
+// 直近の夜の時刻の真ん中（kind: 'wakeTime' | 'bedtime'）。寝る時刻は夜中をまたぐので正午を基準に並べる
+function lhTypicalSleep(kind,days){
+  const L=[];for(let i=1;i<=(days||14);i++){const d=new Date(todayStr()+'T00:00:00');d.setDate(d.getDate()-i);const s=(db.sleep||{})[fmt(d)];const m=s&&_msMin(s[kind]);if(m!=null)L.push(kind==='bedtime'&&m<12*60?m+1440:m);}
+  if(L.length<3)return null;
+  L.sort((a,b)=>a-b);return _msFromMin(L[Math.floor(L.length/2)]);
+}
+// アプリを使った最後の時刻を覚える（寝た時刻の推測に使う）。開いた時に、前の値を先に取り出しておく
+var _msPrevActive=+localStorage.getItem(LH_MS_ACT)||0;
+function _msTouch(){try{localStorage.setItem(LH_MS_ACT,String(_msNow().getTime()));}catch(e){}}
+// 寝た時刻の推測 {t:'00:40',src:'…'}
+function lhGuessBed(night){
+  const s=(db.sleep||{})[night]||{};
+  if(s.bedtime)return {t:s.bedtime,src:s.src==='health'?'ヘルスケア':'記録済み',fixed:true};
+  if(_msPrevActive){
+    const a=new Date(_msPrevActive),k=lhNightKey(a),h=a.getHours();
+    if(k===night&&(h>=20||h<5))return {t:_msFromMin(Math.round((a.getHours()*60+a.getMinutes())/5)*5),src:'スマホでアプリを最後に使った時刻'};
+  }
+  const ty=lhTypicalSleep('bedtime');if(ty)return {t:ty,src:'いつもの寝る時刻'};
+  const p=typeof lhSleepPromise==='function'&&lhSleepPromise();if(p&&p.bed)return {t:p.bed,src:'ねむりの約束'};
+  return {t:'00:00',src:''};
+}
+function lhMorningShouldAsk(){
+  const now=_msNow(),h=now.getHours();
+  if(h<4||h>=15)return false;
+  if(!db||!db.userProfile||!db.userProfile.setupAt)return false;
+  if(localStorage.getItem(LH_MS_ASKED)===todayStr())return false;
+  const night=_egDs(-1);const s=(db.sleep||{})[night]||{};
+  return !s.wakeTime;
+}
+function _msBusy(){return [...document.querySelectorAll('.training-sheet,.aic-ov,#mo-ann,#mo-char-intro,.onb-ov,#lu-overlay')].some(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden');}
+function lhMorningAsk(force){
+  if(!force&&(!lhMorningShouldAsk()||_msBusy()))return false;
+  const now=_msNow(),night=_egDs(-1),nowT=_msHM(now);
+  const typ=lhTypicalSleep('wakeTime')||((typeof lhSleepPromise==='function'&&lhSleepPromise())||{}).wake||'';
+  const late=typ&&(now.getHours()*60+now.getMinutes())-_msMin(typ)>=120;
+  const bed=lhGuessBed(night);
+  let pick=late?'usual':'now';
+  const el=_vlSheet('ms-sheet',`
+    <div class="training-sheet-title">おはようございます<button class="training-sheet-close" data-x aria-label="閉じる">✕</button></div>
+    <div class="ms-q">起きたのは</div>
+    <div class="ms-chips">
+      <button type="button" class="ms-chip" data-p="now">今<small>${nowT}</small></button>
+      ${typ&&typ!==nowT?`<button type="button" class="ms-chip" data-p="usual">いつもの<small>${esc(typ)}</small></button>`:''}
+      <button type="button" class="ms-chip" data-p="other">ほかの時刻</button>
+    </div>
+    <input type="time" id="ms-wake" class="ms-time" value="${esc(typ||nowT)}" hidden aria-label="起きた時刻">
+    <div class="ms-q">寝たのは</div>
+    <div class="ms-bed"><input type="time" id="ms-bed" class="ms-time" value="${esc(bed.t)}" aria-label="寝た時刻">${bed.src?`<small>${esc(bed.src)}${bed.fixed?'':'から推測。違えば直してください'}</small>`:''}</div>
+    <div class="ms-dur" id="ms-dur"></div>
+    <button type="button" class="vl-import-btn primary" id="ms-ok">記録する</button>
+    <button type="button" class="ms-later" id="ms-later">あとで</button>`);
+  const wakeVal=()=>pick==='now'?nowT:pick==='usual'?typ:el.querySelector('#ms-wake').value;
+  const dur=()=>{const b=_msMin(el.querySelector('#ms-bed').value),w=_msMin(wakeVal());const o=el.querySelector('#ms-dur');if(b==null||w==null){o.textContent='';return;}let d=w-b;if(d<=0)d+=1440;o.textContent=`睡眠 ${Math.floor(d/60)}時間${d%60?d%60+'分':''}`;};
+  const draw=()=>{el.querySelectorAll('.ms-chip').forEach(c=>c.classList.toggle('on',c.dataset.p===pick));el.querySelector('#ms-wake').hidden=pick!=='other';dur();};
+  el.querySelectorAll('.ms-chip').forEach(c=>c.onclick=()=>{pick=c.dataset.p;draw();if(pick==='other')el.querySelector('#ms-wake').focus();});
+  el.querySelector('#ms-wake').oninput=dur;el.querySelector('#ms-bed').oninput=dur;
+  const next=()=>{if(typeof _muTry==='function')setTimeout(()=>_muTry(4),1500);}; // v2.137.0: 続けて食事の「いつもの？」
+  const later=()=>{try{localStorage.setItem(LH_MS_ASKED,todayStr());}catch(e){}el.remove();next();};
+  el.querySelector('[data-x]').onclick=later;el.querySelector('#ms-later').onclick=later;
+  el.addEventListener('click',e=>{if(e.target===el)try{localStorage.setItem(LH_MS_ASKED,todayStr());}catch(x){}});
+  el.querySelector('#ms-ok').onclick=()=>{
+    const w=wakeVal(),b=el.querySelector('#ms-bed').value;if(!w)return;
+    if(!db.sleep)db.sleep={};
+    const s=db.sleep[night]=Object.assign({},db.sleep[night]||{});
+    s.wakeTime=w;if(b)s.bedtime=b;
+    if(!s.src)s.src='ask';
+    save(db);try{localStorage.setItem(LH_MS_ASKED,todayStr());}catch(e){}
+    el.remove();
+    const m=typeof _lhSleepMin==='function'?_lhSleepMin(s):null;
+    showToast(m!=null?`昨夜は ${Math.floor(m/60)}時間${m%60?m%60+'分':''} 眠りました`:'記録しました');
+    try{if(typeof renderHomeHero==='function')renderHomeHero();if(typeof renderSleepTab==='function'&&document.getElementById('tab-sleep')?.classList.contains('on'))renderSleepTab();}catch(e){}
+    if(typeof lhBuddyReact==='function')try{lhBuddyReact('sleep',{ds:night,once:true});}catch(e){}
+    next();
+  };
+  draw();
+  return true;
+}
+// 開いた時・戻ってきた時に聞く。ほかの小窓が出ていたら少し待ってもう一度だけ試す
+function _msTry(n){if(lhMorningAsk())return;if(n>0&&lhMorningShouldAsk())setTimeout(()=>_msTry(n-1),2500);}
+setTimeout(()=>{_msTouch();_msTry(24);},1800); // ほかの小窓（お知らせ等）が閉じるまで最大1分ほど待つ
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){_msTouch();return;}
+  _msPrevActive=+localStorage.getItem(LH_MS_ACT)||0;_msTouch();
+  setTimeout(()=>_msTry(2),800);
+});
+setInterval(()=>{if(document.visibilityState==='visible')_msTouch();},60000);
+// ── 食事の「いつもの？」（v2.137.0） ─────────────────────────────
+// オーナー:「ユーザーが可能な限り手や頭を動かさずとも情報を収集し…」→ やることリスト A4
+//  ・食事の時間帯（朝 6〜11時・昼 11:30〜16:30・夜 18:30〜24時）にアプリを開いて、その食事がまだ記録されていなければ、
+//    画面の下に「昼ごはんは？」と、よく食べる組み合わせ（直近30日・同じ食事・2回以上）を最大3つ出す
+//  ・押すだけで今日のその食事に入る（カロリー・たんぱく質も前と同じ）。［ほかのもの］は食事の画面へ、［食べてない］はその日は聞かない
+//  ・朝ごはんを食べない人（記録した日の3割未満）には朝は聞かない。朝の「起きましたか？」が出る時はそちらが先
+// v2.138.0（A6）: 品名を入れずに「少なめ／ふつう／多め」だけでも記録できる（この小窓と、食事の画面の各食事）
+//  ・目安の量は、本人のその食事のふだんの量（直近30日・3回以上あれば真ん中）→ 1日の目標の配分 → 一般的な目安 の順。少なめ×0.6・多め×1.4
+//  ・よく食べる組み合わせがなくても、量だけの行があるので小窓は出す。✕ を3日続けて押した食事は7日聞かない
+// ※ビルドで1つのscriptに連結されるため、トップレベルに const/let を置かない（TDZ回避）
+var LH_MU_ASKED='lh_usual_asked',LH_MU_SKIP='lh_usual_skip',LH_MU_SIZE=[['small','少なめ',0.6],['normal','ふつう',1],['large','多め',1.4]],LH_MU_SHARE={breakfast:[0.25,450,15],lunch:[0.35,700,25],dinner:[0.4,750,30]},LH_MU_WIN={breakfast:[360,660,'朝ごはん'],lunch:[690,990,'昼ごはん'],dinner:[1110,1440,'夜ごはん']};
+function _muNow(){return window._devNow?new Date(window._devNow):new Date();}
+function lhUsualMealType(d){const m=(d||_muNow()).getHours()*60+(d||_muNow()).getMinutes();return Object.keys(LH_MU_WIN).find(k=>m>=LH_MU_WIN[k][0]&&m<LH_MU_WIN[k][1])||null;}
+function _muAsked(){try{const o=JSON.parse(localStorage.getItem(LH_MU_ASKED)||'null');return o&&o.d===todayStr()?o.k:[];}catch(e){return [];}}
+function _muMark(k){const L=_muAsked();if(!L.includes(k))L.push(k);try{localStorage.setItem(LH_MU_ASKED,JSON.stringify({d:todayStr(),k:L}));}catch(e){}}
+// よく食べる組み合わせ [{key,label,items,kcal,n}]（多い順・同じ数なら最近の順）
+function _muBreakfastRare(){let rec=0,any=0;for(let i=1;i<=30;i++){const dm=(db.meals||{})[_egDs(-i)];if(!dm)continue;if(['breakfast','lunch','dinner'].some(x=>(dm[x]||[]).length))any++;if((dm.breakfast||[]).length)rec++;}return any>=5&&rec/any<0.3;}
+function lhUsualMeals(k){
+  const M=db.meals||{},by=new Map();let rec=0,any=0;
+  for(let i=1;i<=30;i++){
+    const ds=_egDs(-i),dm=M[ds];if(!dm)continue;
+    const its=(dm[k]||[]).filter(it=>it&&it.name);
+    if(['breakfast','lunch','dinner'].some(x=>(dm[x]||[]).length))any++;
+    if(!its.length)continue;rec++;
+    const key=its.map(it=>it.name).sort().join(' + ');
+    const c=by.get(key)||{key,items:its,n:0,last:i};c.n++;by.set(key,c);
+  }
+  if(k==='breakfast'&&any>=5&&rec/any<0.3)return []; // 朝は食べないことが多い人には聞かない
+  return [...by.values()].filter(c=>c.n>=2).sort((a,b)=>b.n-a.n||a.last-b.last).slice(0,3).map(c=>({key:c.key,label:c.items.map(it=>it.name).join('・'),items:c.items,n:c.n,kcal:c.items.reduce((a,it)=>a+(+it.kcal||0),0)}));
+}
+function _muSkip(){try{return JSON.parse(localStorage.getItem(LH_MU_SKIP)||'{}')||{};}catch(e){return {};}}
+function _muSkipSet(k,dismissed){const o=_muSkip(),x=o[k]||{n:0,until:''};if(dismissed){x.n++;if(x.n>=3){x.n=0;x.until=_egDs(7);}}else x.n=0;o[k]=x;try{localStorage.setItem(LH_MU_SKIP,JSON.stringify(o));}catch(e){}}
+// 量だけの目安 {kcal,p,src}
+function lhRoughEstimate(k,size){
+  const f=(LH_MU_SIZE.find(x=>x[0]===size)||LH_MU_SIZE[1])[2],sh=LH_MU_SHARE[k]||LH_MU_SHARE.lunch;
+  const pid=typeof _pmProtId==='function'?_pmProtId():null,K=[],P=[];
+  for(let i=1;i<=30;i++){const its=(((db.meals||{})[_egDs(-i)]||{})[k]||[]).filter(it=>!it.rough);const kc=its.reduce((a,it)=>a+(+it.kcal||0),0);if(!its.length||!kc)continue;K.push(kc);P.push(its.reduce((a,it)=>a+(+(it.protein!=null?it.protein:pid&&it.nutrients?it.nutrients[pid]:0)||0),0));}
+  let kcal,p,src;
+  const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)];};
+  if(K.length>=3){kcal=med(K);p=med(P);src='ふだんの量';}
+  else{const tg=typeof _pmTarget==='function'?_pmTarget():null;if(tg&&tg.kcal){kcal=tg.kcal*sh[0];p=(tg.protein||0)*sh[0];src='1日の目標から';}else{kcal=sh[1];p=sh[2];src='一般的な目安';}}
+  return {kcal:Math.round(kcal*f/10)*10,p:Math.round(p*f),src};
+}
+function lhRoughRecord(ds,k,size){
+  const e=lhRoughEstimate(k,size),lbl=(LH_MU_SIZE.find(x=>x[0]===size)||LH_MU_SIZE[1])[1];
+  const pid=typeof _pmProtId==='function'?_pmProtId():null;
+  if(!db.meals)db.meals={};
+  if(!db.meals[ds])db.meals[ds]={breakfast:[],lunch:[],dinner:[],snack:[]};
+  if(!db.meals[ds][k])db.meals[ds][k]=[];
+  const it={id:uid(),name:`${LH_MU_WIN[k]?LH_MU_WIN[k][2]:'食事'}（${lbl}・目安）`,kcal:e.kcal,protein:e.p,rough:size,nutrients:pid?{[pid]:e.p}:{}};
+  db.meals[ds][k].push(it);save(db);
+  if(ds===todayStr()){_muMark(k);_muSkipSet(k,false);}
+  try{if(typeof renderMeals==='function')renderMeals();if(typeof renderHomeHero==='function')renderHomeHero();}catch(x){}
+  if(typeof lhMealFeedback==='function')lhMealFeedback(ds);else showToast('記録しました');
+  return it;
+}
+function lhRoughHtml(k){return LH_MU_WIN[k]?`<div class="mu-rough"><span>量だけ</span>${LH_MU_SIZE.map(([v,l])=>`<button type="button" class="mu-size" data-k="${k}" data-s="${v}">${l}</button>`).join('')}</div>`:'';}
+function lhUsualShouldAsk(){
+  const k=lhUsualMealType();if(!k)return null;
+  if(!db||!db.userProfile||!db.userProfile.setupAt)return null;
+  if(_muAsked().includes(k))return null;
+  const sk=_muSkip()[k];if(sk&&sk.until&&sk.until>todayStr())return null;
+  if((((db.meals||{})[todayStr()]||{})[k]||[]).length)return null;
+  if(typeof lhMorningShouldAsk==='function'&&lhMorningShouldAsk())return null;
+  if(k==='breakfast'&&!lhUsualMeals('breakfast').length&&_muBreakfastRare())return null;
+  return {k,L:lhUsualMeals(k)};
+}
+function lhUsualRecord(k,c){
+  const ds=todayStr();
+  if(!db.meals)db.meals={};
+  if(!db.meals[ds])db.meals[ds]={breakfast:[],lunch:[],dinner:[],snack:[]};
+  if(!db.meals[ds][k])db.meals[ds][k]=[];
+  _muSkipSet(k,false);
+  c.items.forEach(it=>{const x=Object.assign({},it,{id:uid()});Object.keys(x).forEach(f=>{if(/photo|img|image/i.test(f))delete x[f];});if(it.nutrients)x.nutrients=Object.assign({},it.nutrients);db.meals[ds][k].push(x);});
+  save(db);_muMark(k);
+  try{if(typeof renderMeals==='function')renderMeals();if(typeof renderHomeHero==='function')renderHomeHero();}catch(e){}
+  if(typeof lhMealFeedback==='function')lhMealFeedback(ds);else showToast('記録しました');
+}
+function lhUsualAsk(force){
+  const q=lhUsualShouldAsk();if(!q)return false;
+  if(!force&&(document.getElementById('mu-pop')||(typeof _msBusy==='function'&&_msBusy())))return false;
+  const {k,L}=q,lbl=LH_MU_WIN[k][2];
+  const el=document.createElement('div');el.id='mu-pop';el.className='mu-pop';el.setAttribute('role','dialog');el.setAttribute('aria-label',lbl+'の記録');
+  el.innerHTML=`<div class="mu-head"><span>🍱 ${lbl}は${L.length&&L[0].n>=3?'いつもの？':'？'}</span><button type="button" class="mu-x" aria-label="閉じる">✕</button></div>
+    ${L.length?`<div class="mu-chips">${L.map((c,i)=>`<button type="button" class="mu-chip" data-i="${i}">${esc(c.label)}${c.kcal?`<small>${c.kcal.toLocaleString()}kcal</small>`:''}</button>`).join('')}</div>`:''}
+    ${lhRoughHtml(k)}
+    <div class="mu-sub"><button type="button" class="mu-link" data-a="other">ほかのもの</button><button type="button" class="mu-link" data-a="none">食べてない</button></div>`;
+  document.body.appendChild(el);
+  const close=()=>el.remove();
+  el.querySelectorAll('.mu-chip').forEach(b=>b.onclick=()=>{close();lhUsualRecord(k,L[+b.dataset.i]);});
+  el.querySelectorAll('.mu-size').forEach(b=>b.onclick=()=>{close();lhRoughRecord(todayStr(),k,b.dataset.s);});
+  el.querySelector('.mu-x').onclick=()=>{_muMark(k);_muSkipSet(k,true);close();};
+  el.querySelector('[data-a="none"]').onclick=()=>{_muMark(k);close();};
+  el.querySelector('[data-a="other"]').onclick=()=>{_muMark(k);close();try{if(typeof _hhGo==='function')_hhGo('meals');}catch(e){}};
+  return true;
+}
+function _muTry(n){if(lhUsualAsk())return;if(n>0&&(lhUsualShouldAsk()||(typeof lhMorningShouldAsk==='function'&&lhMorningShouldAsk()&&lhUsualMealType())))setTimeout(()=>_muTry(n-1),2500);}
+setTimeout(()=>_muTry(24),3000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>_muTry(4),1500);});
+// 食事の画面: まだ何もない食事に「量だけ 少なめ・ふつう・多め」（v2.138.0）
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ml-list .mu-size');if(!b)return;lhRoughRecord(st.mlDate||todayStr(),b.dataset.k,b.dataset.s);});
 </script>
 <div id="lu-overlay" hidden style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;"></div>
 <div id="share-pv-modal" class="share-pv-modal" hidden>
